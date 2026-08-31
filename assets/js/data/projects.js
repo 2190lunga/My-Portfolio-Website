@@ -38,8 +38,8 @@ export const PROJECTS = [
       'Team leaders spent hours manually planning worker rotations on paper, with no system to track skill levels, training expiry, or ergonomic exposure limits. Mismatches caused compliance risks and production delays.',
     solution:
       '7-module system: rotation planning, attendance with automated escalation alerts, skills matrix with decay logic, training management & automated shift reports. Used daily by hundreds of plant-floor workers.',
-    result: '⚡ 75% reduction in rotation planning time',
-    resultExtra: '· 95%+ user adoption rate',
+    result: '⚡ ~75% reduction in rotation planning time',
+    resultExtra: '· Training mismatches reduced',
     tech: ['React', 'Node.js 20', 'AWS Lambda', 'DynamoDB', 'Cognito', 'EventBridge', 'S3 + CloudFront'],
     links: [
       { label: '🔒 Internal System', href: null },
@@ -69,15 +69,15 @@ export const PROJECTS = [
     icon: '📈',
     visualClass: 'pv-rework',
     bars: [90, 60, 75, 50, 85, 40, 65, 55],
-    title: 'Rework Tracking System',
+    title: 'Manufacturing Traceability & Rework Application',
     status: 'live',
     problem:
-      'When vehicles entered rework bays, technicians manually looked up defects by VIN, filtered by work area, and logged time by hand — a slow, error-prone process with no quality feedback loop.',
+      'Technicians in rework areas had to manually look up vehicle defect records, cross-reference their work area, and log time by hand — a slow, error-prone process with no feedback loop for quality improvement.',
     solution:
-      'Integrated geofencing with the quality defect management system to automatically detect vehicles entering rework bays, pull defects by VIN, filter by work area, and log session durations.',
-    result: '⚡ 20% reduction in rework rate',
-    resultExtra: '· Zero manual lookups',
-    tech: ['React', 'Geofencing API', 'AWS Lambda', 'DynamoDB'],
+      'React application that integrates vehicle location data with quality defect data: detects vehicle arrivals, surfaces relevant defect records filtered by work area, and records session durations for traceability reporting.',
+    result: '⚡ Automated defect lookup on vehicle arrival',
+    resultExtra: '· Structured rework session recording',
+    tech: ['React', 'AWS Lambda', 'DynamoDB', 'REST APIs'],
     links: [
       { label: '🔒 Internal System', href: null },
       { label: '📄 Read Case Study →', href: 'case-studies.html' },
@@ -91,11 +91,11 @@ export const PROJECTS = [
     title: 'Headcount Management Dashboard',
     status: 'live',
     problem:
-      'Monthly headcount reporting for Resource & Technology Steering relied on manual Excel files emailed between stakeholders — delays, version conflicts, and no single source of truth.',
+      'Monthly headcount reporting relied on manual Excel files shared between stakeholders — prone to delays, version conflicts, and inconsistency.',
     solution:
-      'Cloud-based headcount pipeline with automated monthly upload, processing, and a serverless HTTP API backend delivering data to a CloudFront-hosted dashboard secured by Cognito.',
-    result: '⚡ Manual Excel reporting eliminated',
-    resultExtra: '· Real-time leadership visibility',
+      'Cloud-based headcount pipeline: automated upload, processing, and a serverless API backend delivering data to a CloudFront-hosted dashboard with Cognito authentication.',
+    result: '⚡ Cloud-based headcount reporting',
+    resultExtra: '· Reduced manual reporting effort',
     tech: ['Node.js', 'AWS Lambda', 'API Gateway', 'S3 + CloudFront', 'Cognito'],
     links: [
       { label: '🔒 Internal System', href: null },
@@ -148,8 +148,8 @@ export const PROJECTS = [
       'The workforce platform could plan rotations, but the "best" rotation was still a human judgment call — balancing skill levels, ergonomic exposure limits, and fairness across the workforce.',
     solution:
       'ML engine suggesting optimal worker rotations using skill decay logic (6-week window), ergonomic safety rules (max exposure days per station), and fairness scoring. Integrates with the workforce platform.',
-    result: '🔬 Currently in development',
-    resultExtra: '· Targeting Q3 2026 integration',
+    result: '&#x1F52C; In development',
+    resultExtra: '· Exploring ML approaches to workforce rotation planning',
     resultStyle: 'border-color:#a855f7;background:rgba(168,85,247,0.07);color:#a855f7;',
     tech: ['Python', 'scikit-learn', 'AWS Lambda'],
     links: [
@@ -164,11 +164,11 @@ export const PROJECTS = [
     title: 'Power BI Dashboard Suite',
     status: 'live',
     problem:
-      'Leadership reporting relied on manually updated Excel files with inconsistent formats — data was always days old, and extracting actionable insights required analyst hours every month.',
+      'Operational reporting was based on manually maintained Excel files with no consistent format, requiring analyst time each reporting cycle to compile and distribute insights.',
     solution:
-      '4 production Power BI dashboards: headcount waterfall (month-on-month variance), line balancing (station loadings & KPIs), defect tracking, and scrap cost analysis. Used daily by section managers and plant leadership.',
-    result: '⚡ Used by leadership daily',
-    resultExtra: '· Replaced all manual Excel reports',
+      'Power BI dashboards developed for operational and leadership reporting. Work included data modelling, DAX calculations, ETL and structured reporting.',
+    result: '⚡ Structured BI dashboards for reporting',
+    resultExtra: '· Power BI · DAX · ETL',
     tech: ['Power BI', 'DAX', 'Excel', 'ETL'],
     links: [
       { label: '🔒 Internal System', href: null },
@@ -183,15 +183,71 @@ export const PROJECTS = [
     status: 'live',
     badge: 'Hackathon',
     problem:
-      'Internal AWS Hackathon challenge: design and build a fully serverless, end-to-end data pipeline from raw data ingestion to interactive dashboard — in a single day.',
+      'AWS Hackathon challenge: design and build a complete, end-to-end serverless data pipeline — from raw data ingestion through ETL, schema cataloguing, querying and an authenticated analytics dashboard — entirely on AWS.',
     solution:
-      'S3 data landing → Lambda ETL → Glue schema discovery → Athena querying → QuickSight dashboards → Cognito auth → React embed. Fully serverless, zero idle cost architecture.',
+      'Team project: S3 data landing → Lambda ETL → Glue crawlers for schema discovery → Athena SQL querying → QuickSight dashboards → API Gateway + Lambda for embed URL → Cognito authentication → React frontend. Fully serverless architecture.',
     result: '🏆 Certificate awarded',
-    resultExtra: '· 100% serverless · Zero idle cost',
-    tech: ['S3', 'Lambda', 'Glue', 'Athena', 'QuickSight', 'Cognito', 'React'],
+    resultExtra: '· End-to-end serverless · Zero idle cost',
+    tech: ['S3', 'Lambda', 'AWS Glue', 'Athena', 'QuickSight', 'API Gateway', 'Cognito', 'React'],
     links: [
       { label: '📄 Read Case Study →', href: 'case-studies.html' },
       { label: '🐙 GitHub →', href: 'https://github.com/2190lunga', external: true },
+    ],
+  },
+  {
+    id: 'time-study',
+    icon: '⏱',
+    visualClass: 'pv-timestudy',
+    bars: [55, 70, 45, 85, 60, 75, 40, 90],
+    title: 'Time Study Application',
+    status: 'live',
+    problem:
+      'Process support personnel had no digital tool to capture time-study records. Work package timings, activity assignments and actual process durations were recorded manually, with no structured way to compare operational reality against planned process expectations.',
+    solution:
+      'Process analytics application for capturing operational time studies: select work packages, specify production volumes, assign and record activities using a built-in stopwatch, and compare actual durations against process benchmarks.',
+    result: '⚡ Structured digital time-study capture',
+    resultExtra: '· Actual vs. planned process comparison',
+    tech: ['React', 'TypeScript', 'AWS Lambda', 'DynamoDB', 'API Gateway'],
+    links: [
+      { label: '🔒 Internal System', href: null },
+      { label: '📄 Read Case Study →', href: 'case-studies.html' },
+    ],
+  },
+  {
+    id: 'incident-management',
+    icon: '🔔',
+    visualClass: 'pv-incident',
+    bars: [70, 45, 90, 55, 80, 40, 65, 85],
+    title: 'Operational Incident Management Tool',
+    status: 'live',
+    problem:
+      'Operational alarm data and incident records were managed across disconnected systems with no centralised visibility or structured response workflow, making it difficult to track and resolve issues efficiently.',
+    solution:
+      'Cloud-hosted incident management application running on AWS ECS/Fargate with connectivity to operational data sources. Provides centralised incident visibility, status tracking and operational reporting for plant operations.',
+    result: '⚡ Centralised operational incident visibility',
+    resultExtra: '· Cloud-hosted · Structured response workflow',
+    tech: ['AWS ECS/Fargate', 'Python', 'Flask', 'S3', 'CloudFront'],
+    links: [
+      { label: '🔒 Internal System', href: null },
+      { label: '📄 Read Case Study →', href: 'case-studies.html' },
+    ],
+  },
+  {
+    id: 'bi-modernisation',
+    icon: '📊',
+    visualClass: 'pv-bi',
+    bars: [80, 55, 70, 45, 90, 60, 75, 50],
+    title: 'BI Modernisation: Qlik → Amazon QuickSight',
+    status: 'live',
+    problem:
+      'Existing business intelligence dashboards built in Qlik Sense required migration to AWS-native Amazon QuickSight as part of a cloud-first analytics modernisation. Business logic, calculated metrics and data models needed to be accurately rebuilt and validated.',
+    solution:
+      'End-to-end migration: analysed existing Qlik data models and calculated fields → rebuilt data models in QuickSight → recreated calculated metrics → rebuilt visualisations → validated against source → stakeholder review → deployment.',
+    result: '⚡ Successful cloud BI migration',
+    resultExtra: '· Validated metrics · Stakeholder sign-off',
+    tech: ['Amazon QuickSight', 'Qlik Sense', 'SQL', 'AWS Glue', 'Data modelling'],
+    links: [
+      { label: '📄 Read Case Study →', href: 'case-studies.html' },
     ],
   },
 ];

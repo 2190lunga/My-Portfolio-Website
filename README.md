@@ -1,186 +1,151 @@
-# Lungani Zungu — Portfolio Website
+ï»¿# Lungani Zungu â€” Portfolio Website
 
-> **Software Engineer · AWS Serverless · React · Node.js · Python**
-> Production-grade portfolio site built with semantic HTML5, modular CSS, and vanilla ES Modules.
-
-[![Live Site](https://img.shields.io/badge/Live-2190lunga.github.io-a855f7?style=flat-square&logo=github)](https://2190lunga.github.io/My-Portfolio-Website/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+> **Software Developer | Cloud | Data | Business Intelligence**
+> Professional portfolio site built with semantic HTML5, modular CSS, and vanilla ES Modules.
 
 ---
 
-## Screenshot
+## About
 
-> _Place a screenshot or screen recording here once deployed._
-> Suggested tool: [Lightshot](https://app.prntscr.com/) or [Gyazo](https://gyazo.com/)
-
----
-
-## Features
-
-| Feature | Detail |
-|---|---|
-| **Data-driven projects** | 9 project cards rendered from a JS array — add a project by editing one object |
-| **Modular CSS** | Split into `base.css` (tokens), `layout.css` (structure), `components.css` (UI) |
-| **ES Module JS** | `app.js` imports from `nav.js`, `analytics.js`, `contact.js`, and renderer modules |
-| **Semantic HTML5** | `<header>`, `<main>`, `<section>`, `<article>`, `<footer>` — no div soup |
-| **CSS custom properties** | All colours/transitions defined as variables — single-file theming |
-| **BEM naming** | `.btn`, `.btn--secondary`, `.project-card`, `.project-card__title` pattern |
-| **Responsive design** | Mobile-first breakpoints at 768px and 480px |
-| **Contact form** | Submits to Google Apps Script — zero server cost, lands in Gmail |
-| **Analytics** | localStorage session tracking + Google Apps Script event log |
-| **Honeypot anti-spam** | Hidden `#website` field silently blocks bots |
-| **SEO meta tags** | Open Graph + Twitter Card on every page |
-| **Favicon** | SVG favicon with "LZ" gradient initials |
-| **Sitemap + robots.txt** | Correct priority weighting, analytics page excluded from crawl |
+This portfolio presents the professional profile of **Lungani Zungu** â€” a Software Developer
+at BMW Group South Africa with experience across cloud application development, data analytics
+and business intelligence.
 
 ---
 
-## File Structure
+## Pages
+
+| Page | File | Description |
+|---|---|---|
+| Home | `index.html` | Hero, positioning, career summary |
+| About | `about.html` | Career narrative, experience, education, skills |
+| Projects | `projects.html` | Data-driven project cards + snapshot slideshow |
+| Case Studies | `case-studies.html` | Engineering breakdowns with sanitised architecture diagrams |
+| Contact | `contact.html` | Contact form, LinkedIn, GitHub, CV download |
+
+---
+
+## Architecture
+
+This is a **static HTML/CSS/JavaScript** site with no build step required.
 
 ```
-my-portfolio-website/
-+-- index.html             # Home — hero, stats, what I do, testimonials
-+-- about.html             # Experience timeline + education + tech stack
-+-- projects.html          # 9 production project cards (data-driven)
-+-- case-studies.html      # 3 deep-dive case studies with metrics
-+-- blog.html              # 6 article preview cards
-+-- contact.html           # Contact form (Google Apps Script backend)
-+-- analytics.html         # Site analytics dashboard (private)
-¦
-+-- assets/
-¦   +-- css/
-¦   ¦   +-- styles.css     ? Entry point (@imports the three modules below)
-¦   ¦   +-- base.css       ? Design tokens, CSS variables, reset, animations
-¦   ¦   +-- layout.css     ? Nav, hero, page grid, footer, responsive
-¦   ¦   +-- components.css ? Buttons, cards, forms, project visuals
-¦   ¦
-¦   +-- js/
-¦   ¦   +-- app.js         ? ES Module entry point (imports all modules)
-¦   ¦   +-- data/
-¦   ¦   ¦   +-- projects.js      ? Source-of-truth array of 9 project objects
-¦   ¦   ¦   +-- testimonials.js  ? Source-of-truth array of testimonials
-¦   ¦   +-- modules/
-¦   ¦       +-- nav.js               ? Active nav link + mobile menu
-¦   ¦       +-- analytics.js         ? Session tracking + backend reporting
-¦   ¦       +-- contact.js           ? Form submission + honeypot
-¦   ¦       +-- projects-renderer.js ? Builds project cards from data array
-¦   ¦       +-- testimonials-renderer.js ? Builds testimonial cards
-¦   ¦
-¦   +-- files/
-¦   ¦   +-- Lungani_Zungu_CV.pdf  ? Place your PDF here
-¦   +-- images/
-¦   ¦   +-- profile.jpg
-¦   ¦   +-- favicon.svg
-¦   ¦   +-- og-image.svg
-¦   +-- backend/
-¦       +-- server.js      ? Express static file server (local dev only)
-¦       +-- package.json
-¦
-+-- sitemap.xml
-+-- robots.txt
-+-- README.md
+index.html, about.html, projects.html, case-studies.html, contact.html
+assets/
+  css/
+    styles.css      â†’ entry point â€” imports the three CSS modules
+    base.css        â†’ design tokens, reset, animations
+    layout.css      â†’ nav, hero, page structure, responsive breakpoints
+    components.css  â†’ buttons, cards, forms, slideshow, tech tags
+  js/
+    app.js          â†’ application entry point â€” initialises all modules
+    data/
+      projects.js   â†’ single source of truth for project cards
+      testimonials.js â†’ (empty â€” testimonials not currently in use)
+    modules/
+      nav.js              â†’ navigation active state + mobile menu
+      analytics.js        â†’ local session tracking + remote events
+      contact.js          â†’ contact form submission (Google Apps Script)
+      projects-renderer.js â†’ renders project cards from data
+      testimonials-renderer.js â†’ renders testimonials (empty)
+      slideshow.js        â†’ project snapshot slideshow with keyboard/swipe support
+  files/
+    Lungani_Zungu_CV.pdf  â†’ CV (place here before deployment)
+  images/
+    profile.jpg     â†’ profile photo
+    favicon.svg     â†’ site favicon
 ```
 
 ---
 
-## How to Run Locally
+## Running Locally
 
-### Requirements
-- [Node.js 18+](https://nodejs.org/)
-
-### Steps
+No build step required. Open in a local HTTP server to support ES modules:
 
 ```bash
-# 1. Clone the repo
-git clone https://github.com/2190lunga/My-Portfolio-Website.git
-cd My-Portfolio-Website
+# Option 1 â€” VS Code Live Server extension (recommended)
+# Right-click index.html â†’ "Open with Live Server"
 
-# 2. Install backend dependencies
-cd assets/backend
-npm install
+# Option 2 â€” Python
+python -m http.server 3000
 
-# 3. Start the server
-node server.js
-
-# 4. Open in browser
-# http://localhost:5000
+# Option 3 â€” Node.js serve
+npx serve .
 ```
 
-> **Note:** The site uses ES Modules (`type="module"`) — it must be served over HTTP, not opened as a file:// URL.
+Then open: `http://localhost:3000` (or your chosen port)
 
 ---
 
-## Adding or Updating a Project
+## Deploying to Vercel
 
-Edit **one object** in `assets/js/data/projects.js`. The DOM rebuilds automatically.
+### Option A â€” Vercel Dashboard (simplest)
+1. Push this repository to GitHub
+2. Log in to [vercel.com](https://vercel.com)
+3. Click "Add New Project" â†’ import your GitHub repository
+4. **No build configuration needed** â€” leave all settings as default
+5. Click "Deploy"
 
-```js
-// assets/js/data/projects.js
-{
-  id:           'my-new-project',
-  icon:         '??',
-  visualClass:  'pv-workforce',   // CSS colour theme
-  bars:         [40, 70, 55, 90, 65, 80, 50, 75],  // banner chart heights
-  title:        'My New Project',
-  status:       'live',           // 'live' | 'in-development'
-  problem:      'What problem did you solve?',
-  solution:     'How did you solve it?',
-  result:       '? Key metric here',
-  resultExtra:  '· Supporting detail',
-  tech:         ['React', 'AWS Lambda'],
-  links:        [{ label: '?? Internal System', href: null }],
-},
-```
+Vercel will detect the static site and deploy it. `vercel.json` provides clean URLs
+and security headers.
 
----
-
-## Deployment (GitHub Pages)
-
+### Option B â€” Vercel CLI
 ```bash
-git add .
-git commit -m "feat: update portfolio"
-git push origin main
+npm install -g vercel
+vercel
+# Follow the prompts â€” choose "No" for build commands
 ```
-
-Then in GitHub ? Settings ? Pages ? Source: `main` branch ? `/` (root).
-
-Live URL: `https://2190lunga.github.io/My-Portfolio-Website/`
 
 ---
 
-## Pending Setup
+## Environment Variables
 
-| Item | Action required |
-|---|---|
-| **CV PDF** | Place `Lungani_Zungu_CV.pdf` in `assets/files/` |
-| **Profile photo** | Place `profile.jpg` in `assets/images/` |
-| **GA4 ID** | Replace `G-XXXXXXXXXX` in all HTML files with your real Measurement ID |
-| **Custom domain** | Add `CNAME` file with your domain; configure in GitHub Pages settings |
+This is a static site â€” no server-side environment variables are required.
+
+The only backend dependency is the **Google Apps Script URL** used in:
+- `assets/js/modules/contact.js` â€” contact form submission
+- `assets/js/modules/analytics.js` â€” visit/event tracking
+
+See `.env.example` for documentation. The URL is currently hardcoded â€” to keep it
+private, replace with a build-time variable using Vite or a similar tool.
+
+---
+
+## Pre-Deployment Checklist
+
+- [ ] Add `assets/files/Lungani_Zungu_CV.pdf`
+- [ ] Add `assets/images/profile.jpg` (profile photo)
+- [ ] Update Google Analytics ID (replace `G-XXXXXXXXXX` in analytics scripts if used)
+- [ ] Verify Google Apps Script URL is functional (`assets/js/modules/contact.js`)
+- [ ] Check all navigation links work
+- [ ] Test contact form submission
+- [ ] Test CV download
+- [ ] Verify mobile responsiveness
+- [ ] Run Lighthouse audit
+
+---
+
+## Confidentiality
+
+All project descriptions, architecture diagrams and visual representations
+use sanitised, synthetic data only. No confidential company information,
+employee data, customer data, internal URLs or proprietary business metrics
+are included.
+
+Architecture diagrams are clearly labelled as illustrative representations.
 
 ---
 
 ## Tech Stack
 
-| Layer | Technology |
+| Area | Technologies |
 |---|---|
-| Frontend | HTML5 · CSS3 (custom properties, grid, flexbox) · Vanilla JS (ES2022 modules) |
-| Fonts | Outfit · JetBrains Mono (Google Fonts) |
-| Backend (local) | Node.js · Express (static file server only) |
-| Contact | Google Apps Script (free, no server) |
-| Analytics | localStorage + Google Apps Script event log |
-| Hosting target | GitHub Pages |
+| Frontend | HTML5, CSS3, Vanilla JavaScript (ES Modules) |
+| Data | JSON-like JS data files |
+| Backend | Google Apps Script (contact form only) |
+| Hosting | Vercel (static) |
+| Fonts | Google Fonts (Outfit, JetBrains Mono) |
 
 ---
 
-## Coding Standards Applied
-
-- **Single Responsibility**: each JS file has one job
-- **No magic numbers**: all colours and values are CSS custom properties
-- **BEM class naming**: `.btn`, `.btn--secondary`, `.project-card`
-- **Semantic HTML5**: `<section>`, `<article>`, `<main>`, `<footer>` — no div soup
-- **Data-driven rendering**: project cards and testimonials built from data arrays
-- **Comments explain *why*, not what**: inline comments justify decisions
-
----
-
-*© 2026 Lungani Zungu*
+*Built by Lungani Zungu*

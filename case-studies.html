@@ -1,32 +1,34 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Case Studies - Lungani Zungu | Detailed Project Breakdowns</title>
-  <meta name="description" content="Detailed case studies of production systems built by Lungani Zungu at BMW Group. Problem, solution, impact, and technology breakdown." />
+  <title>Case Studies | Lungani Zungu | Software Engineer</title>
+  <meta name="description" content="Detailed case studies of projects built by Lungani Zungu — workforce management, BI modernisation, time study, incident management and manufacturing traceability." />
+  <meta name="author" content="Lungani Zungu" />
   <meta property="og:title" content="Case Studies | Lungani Zungu" />
-  <meta property="og:description" content="How I built 9 production systems at BMW Group  detailed breakdowns with real metrics." />
-  <meta property="og:image" content="https://2190lunga.github.io/My-Portfolio-Website/assets/images/og-image.svg" />
+  <meta property="og:description" content="Engineering case studies: problem, approach, solution, technology and outcome." />
+  <meta property="og:image" content="https://2190lunga.github.io/My-Portfolio-Website/assets/images/profile.jpg" />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css" />
   <style>
     .case-study { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 3rem; margin-bottom: 3rem; position: relative; overflow: hidden; }
     .case-study::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gradient-primary); }
-    .case-study-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px; color: var(--neon-cyan); margin-bottom: 0.5rem; font-weight: 600; }
+    .case-study-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px; color: var(--color-accent); margin-bottom: 0.5rem; font-weight: 600; }
     .case-study h3 { font-size: 1.8rem; font-weight: 700; color: #fff; margin-bottom: 1.5rem; }
     .case-study-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0; }
-    .case-study-block h4 { color: var(--neon-cyan); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.8rem; }
+    .case-study-block h4 { color: var(--color-accent); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.8rem; }
     .case-study-block p, .case-study-block li { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.8; }
     .case-study-block ul { padding-left: 1.2rem; }
     .metric-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
     .metric-box { background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 10px; padding: 1rem 1.5rem; text-align: center; }
     .metric-box .number { font-size: 1.8rem; font-weight: 800; color: #10b981; }
     .metric-box .label { font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.3rem; }
-    @media (max-width: 768px) { .case-study-grid { grid-template-columns: 1fr; } }
+    .arch-diagram { background: rgba(0,0,0,0.35); border: 1px solid rgba(168,85,247,0.15); border-radius: 12px; padding: 1.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.9; margin-top: 1.2rem; }
+    .arch-diagram .arch-title { color: var(--color-accent); font-weight: 600; margin-bottom: 0.8rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; }
+    .sanitised-note { font-size: 0.78rem; color: var(--color-accent); font-style: italic; margin-top: 1rem; opacity: 0.75; }
+    @media (max-width: 768px) { .case-study-grid { grid-template-columns: 1fr; } .case-study { padding: 2rem 1.5rem; } }
   </style>
 </head>
 <body>
@@ -44,10 +46,8 @@
         <li><a href="index.html" data-page="home">Home</a></li>
         <li><a href="about.html" data-page="about">About</a></li>
         <li><a href="projects.html" data-page="projects">Projects</a></li>
-        <li><a href="case-studies.html" data-page="case-studies">Case Studies</a></li>
-        <li><a href="blog.html" data-page="blog">Blog</a></li>
+        <li><a href="case-studies.html" class="active" data-page="case-studies">Case Studies</a></li>
         <li><a href="contact.html" data-page="contact">Contact</a></li>
-        <li><a href="analytics.html" data-page="analytics">Analytics</a></li>
       </ul>
       <button class="mobile-menu-btn" id="mobileMenuBtn">&#9776;</button>
     </div>
@@ -55,119 +55,332 @@
 
   <main class="page">
     <div class="container">
+
       <div class="section-header">
         <span class="section-tag">Deep Dives</span>
-        <h2 class="section-title">Case Studies</h2>
-        <p style="color: var(--text-secondary); margin-top: 1rem; max-width: 600px; margin-left: auto; margin-right: auto;">Detailed breakdowns of production systems I built - the problem, my approach, and measurable results.</p>
+        <h1 class="section-title">Case Studies</h1>
+        <p style="color:var(--text-secondary); margin-top:1rem; max-width:640px; margin-left:auto; margin-right:auto; line-height:1.8;">
+          Engineering breakdowns of selected projects: the problem, my approach, the solution, technology used and outcome.
+          All professional work represented here is described at a level appropriate for public sharing.
+          Illustrative architecture diagrams use synthetic data only.
+        </p>
       </div>
 
-      <!-- Case Study 1: Work Organisation Toolset -->
+      <!-- Case Study 1: Workforce / Work Organisation -->
       <div class="case-study">
-        <div class="case-study-label">Case Study #1</div>
-        <h3>Work Organisation Toolset</h3>
+        <div class="case-study-label">Case Study #1 &mdash; BMW Group South Africa</div>
+        <h3>&#128101; Workforce / Work Organisation Platform</h3>
         <div class="case-study-grid">
           <div class="case-study-block">
             <h4>&#9888;&#65039; The Problem</h4>
-            <p>BMW Plant Rosslyn's production teams managed rotation planning, attendance tracking, and skills matrices using paper forms and Excel. Team leaders spent 75% of their planning time on manual processes, training mismatches went undetected, and there was zero visibility into workforce readiness.</p>
+            <p>Production teams managed worker rotation planning, attendance tracking and skills matrices using paper forms. Team leaders spent significant time on manual processes. Training mismatches went undetected and there was no structured visibility into workforce readiness.</p>
           </div>
           <div class="case-study-block">
             <h4>&#128161; The Solution</h4>
-            <p>Built a complete workforce management platform with 7 live modules:</p>
+            <p>A multi-module workforce management platform with the following capabilities:</p>
             <ul>
-              <li>Rotation planning with skills highlighting</li>
-              <li>Attendance with escalated alerts (1hr &#8594; management at 4hrs)</li>
+              <li>Rotation planning with skills-based highlighting</li>
+              <li>Attendance tracking with escalated alert logic</li>
               <li>Headcount management</li>
-              <li>Skills matrix (Levels 1-4 with 6-week decay logic)</li>
-              <li>Training documentation</li>
+              <li>Skills matrix with decay logic</li>
+              <li>Training records management</li>
               <li>Relief management</li>
-              <li>Auto end-of-shift reports</li>
+              <li>Automated end-of-shift reports</li>
             </ul>
           </div>
         </div>
-        <div class="case-study-block" style="margin-top: 1rem;">
+        <div class="case-study-block" style="margin-top:1rem;">
+          <h4>&#127959; Architecture (Illustrative)</h4>
+          <div class="arch-diagram">
+            <div class="arch-title">Workforce Platform &mdash; Simplified Architecture</div>
+            <pre>&#160;&#160;Browser (React SPA)
+&#160;&#160;&#160;&#160;&#8594; AWS CloudFront + S3
+&#160;&#160;&#160;&#160;&#8594; API Gateway (REST)
+&#160;&#160;&#160;&#160;&#160;&#160;&#8594; Lambda Functions
+&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8594; DynamoDB (workforce data)
+&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8594; EventBridge (scheduled reports)
+&#160;&#160;&#160;&#160;&#160;&#160;&#8594; Cognito (authentication)</pre>
+            <p class="sanitised-note">&#8505;&#65039; Illustrative representation &mdash; no confidential company data shown.</p>
+          </div>
+        </div>
+        <div class="case-study-block" style="margin-top:1.5rem;">
           <h4>&#128640; Tech Stack</h4>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
-            <span class="tech-tag">React.js</span>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
+            <span class="tech-tag">React</span>
             <span class="tech-tag">AWS Lambda</span>
             <span class="tech-tag">DynamoDB</span>
             <span class="tech-tag">API Gateway</span>
-            <span class="tech-tag">AWS Amplify</span>
-            <span class="tech-tag">Cognito Auth</span>
+            <span class="tech-tag">EventBridge</span>
+            <span class="tech-tag">Cognito</span>
+            <span class="tech-tag">S3 + CloudFront</span>
+            <span class="tech-tag">CI/CD</span>
           </div>
         </div>
         <div class="metric-row">
-          <div class="metric-box"><div class="number">75%</div><div class="label">Planning time reduced</div></div>
-          <div class="metric-box"><div class="number">100%</div><div class="label">Training mismatches eliminated</div></div>
-          <div class="metric-box"><div class="number">0</div><div class="label">Paper forms remaining</div></div>
-          <div class="metric-box"><div class="number">95%+</div><div class="label">User adoption rate</div></div>
+          <div class="metric-box"><div class="number">~75%</div><div class="label">Rotation planning time reduced</div></div>
+          <div class="metric-box"><div class="number">&#128994;</div><div class="label">Training mismatches reduced</div></div>
         </div>
       </div>
 
-      <!-- Case Study 2: Rework Tracking -->
+      <!-- Case Study 2: Time Study -->
       <div class="case-study">
-        <div class="case-study-label">Case Study #2</div>
-        <h3>Rework Tracking System</h3>
+        <div class="case-study-label">Case Study #2 &mdash; BMW Group South Africa</div>
+        <h3>&#9201;&#65039; Time Study Application</h3>
         <div class="case-study-grid">
           <div class="case-study-block">
             <h4>&#9888;&#65039; The Problem</h4>
-            <p>When vehicles entered rework bays, technicians had to manually look up defects in quality defect management system, cross-reference with their work area, and manually log time spent. This wasted time, caused errors, and made it impossible to measure rework efficiency.</p>
+            <p>Process support personnel had no digital tool for capturing time-study records. Work package timings, activity assignments and actual process durations were recorded manually, making it impossible to systematically compare operational reality against planned process expectations.</p>
           </div>
           <div class="case-study-block">
             <h4>&#128161; The Solution</h4>
-            <p>Integrated vehicle positioning system (geofencing) (vehicle location) with quality defect management system (defect data) into a React app that:</p>
+            <p>A process analytics application with the following workflow:</p>
             <ul>
-              <li>Auto-detects vehicle entry/exit from rework bay</li>
-              <li>Pulls defects by VIN automatically</li>
-              <li>Filters defects by work area</li>
-              <li>Records session duration for each rework</li>
+              <li>Select work packages from a structured list</li>
+              <li>Specify number of vehicles/units in scope</li>
+              <li>Assign process support activities to workers</li>
+              <li>Record actual activity durations with built-in stopwatch</li>
+              <li>Compare actual process times against planned benchmarks</li>
+              <li>Store records for traceability and analysis</li>
             </ul>
           </div>
         </div>
-        <div class="case-study-block" style="margin-top: 1rem;">
+        <div class="case-study-block" style="margin-top:1rem;">
+          <h4>&#127959; Architecture (Illustrative)</h4>
+          <div class="arch-diagram">
+            <div class="arch-title">Time Study App &mdash; Simplified Architecture</div>
+            <pre>&#160;&#160;React Application (TypeScript)
+&#160;&#160;&#160;&#160;&#8594; Work Package Selection
+&#160;&#160;&#160;&#160;&#8594; Activity Assignment
+&#160;&#160;&#160;&#160;&#8594; Stopwatch Capture
+&#160;&#160;&#160;&#160;&#8594; API Gateway &#8594; Lambda &#8594; DynamoDB
+&#160;&#160;&#160;&#160;&#160;&#160;&#8594; Planned vs Actual Comparison View
+
+&#160;&#160;Synthetic example:
+&#160;&#160;&#160;&#160;Work Package: WP-041
+&#160;&#160;&#160;&#160;Activity: Process Support Activity A
+&#160;&#160;&#160;&#160;Planned: 120s &nbsp;| Actual: 134s &nbsp;| Delta: +14s</pre>
+            <p class="sanitised-note">&#8505;&#65039; Illustrative representation using synthetic data &mdash; no confidential company information shown.</p>
+          </div>
+        </div>
+        <div class="case-study-block" style="margin-top:1.5rem;">
           <h4>&#128640; Tech Stack</h4>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
-            <span class="tech-tag">React.js</span>
-            <span class="tech-tag">vehicle positioning system Geofencing</span>
-            <span class="tech-tag">quality defect management system Defect API</span>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">TypeScript</span>
             <span class="tech-tag">AWS Lambda</span>
             <span class="tech-tag">DynamoDB</span>
+            <span class="tech-tag">API Gateway</span>
           </div>
         </div>
         <div class="metric-row">
-          <div class="metric-box"><div class="number">20%</div><div class="label">Rework time reduced</div></div>
-          <div class="metric-box"><div class="number">100%</div><div class="label">Manual lookup eliminated</div></div>
+          <div class="metric-box"><div class="number">&#128200;</div><div class="label">Digital time-study records</div></div>
+          <div class="metric-box"><div class="number">&#128506;</div><div class="label">Actual vs planned comparison</div></div>
         </div>
       </div>
 
-      <!-- Case Study 3: AWS Hackathon -->
+      <!-- Case Study 3: Manufacturing Traceability -->
       <div class="case-study">
-        <div class="case-study-label">Case Study #3</div>
-        <h3>AWS Serverless Data Pipeline (Hackathon)</h3>
+        <div class="case-study-label">Case Study #3 &mdash; BMW Group South Africa</div>
+        <h3>&#128663; Manufacturing Traceability &amp; Rework Application</h3>
         <div class="case-study-grid">
           <div class="case-study-block">
-            <h4>&#9888;&#65039; The Challenge</h4>
-            <p>Build a complete end-to-end serverless data pipeline during BMW's AWS Hackathon - from raw data ingestion to an embedded analytics dashboard with authentication.</p>
+            <h4>&#9888;&#65039; The Problem</h4>
+            <p>Technicians in rework areas manually looked up vehicle defect records, cross-referenced their work area, and logged session times by hand. This was slow, error-prone and created no structured data for quality improvement analysis.</p>
           </div>
           <div class="case-study-block">
             <h4>&#128161; The Solution</h4>
-            <p>Designed and deployed a full pipeline:</p>
+            <p>A React application integrating vehicle location data with quality defect data:</p>
             <ul>
-              <li>S3 bucket for raw data landing</li>
-              <li>Lambda ETL for transformation</li>
-              <li>Glue crawlers for schema discovery</li>
-              <li>Athena for serverless querying</li>
-              <li>QuickSight dashboards</li>
-              <li>Cognito authentication</li>
-              <li>React embed for end users</li>
+              <li>Detects vehicle arrivals via location tracking integration</li>
+              <li>Automatically surfaces relevant defect records, filtered by work area</li>
+              <li>Records session start/end for structured traceability</li>
+              <li>Provides a structured record of rework activities per vehicle</li>
             </ul>
           </div>
         </div>
-        <div class="case-study-block" style="margin-top: 1rem;">
+        <div class="case-study-block" style="margin-top:1rem;">
+          <h4>&#127959; Architecture (Illustrative)</h4>
+          <div class="arch-diagram">
+            <div class="arch-title">Traceability App &mdash; Simplified Architecture</div>
+            <pre>&#160;&#160;Vehicle location data source
+&#160;&#160;&#160;&#160;&#8594; Lambda (arrival detection)
+&#160;&#160;&#160;&#160;&#8594; React Application
+&#160;&#160;&#160;&#160;&#160;&#160;&#8594; Defect data API (filtered by area)
+&#160;&#160;&#160;&#160;&#160;&#160;&#8594; Session recording &#8594; DynamoDB
+
+&#160;&#160;Synthetic example:
+&#160;&#160;&#160;&#160;Vehicle: Unit-0042
+&#160;&#160;&#160;&#160;Work Area: Station 07
+&#160;&#160;&#160;&#160;Defect records: 3 items
+&#160;&#160;&#160;&#160;Session duration: 47 min</pre>
+            <p class="sanitised-note">&#8505;&#65039; Illustrative representation using synthetic data &mdash; no confidential company information shown.</p>
+          </div>
+        </div>
+        <div class="case-study-block" style="margin-top:1.5rem;">
           <h4>&#128640; Tech Stack</h4>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">AWS Lambda</span>
+            <span class="tech-tag">DynamoDB</span>
+            <span class="tech-tag">REST APIs</span>
+          </div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-box"><div class="number">&#128200;</div><div class="label">Automated defect lookup</div></div>
+          <div class="metric-box"><div class="number">&#128203;</div><div class="label">Structured session traceability</div></div>
+        </div>
+      </div>
+
+      <!-- Case Study 4: Incident Management -->
+      <div class="case-study">
+        <div class="case-study-label">Case Study #4 &mdash; BMW Group South Africa</div>
+        <h3>&#128276; Operational Incident Management Tool</h3>
+        <div class="case-study-grid">
+          <div class="case-study-block">
+            <h4>&#9888;&#65039; The Problem</h4>
+            <p>Operational alarms and incident data were distributed across disconnected systems. There was no centralised view for tracking incidents, coordinating responses, or analysing patterns. Incident resolution depended on manual communication and individual system knowledge.</p>
+          </div>
+          <div class="case-study-block">
+            <h4>&#128161; The Solution</h4>
+            <p>A cloud-hosted incident management application deployed on AWS ECS/Fargate:</p>
+            <ul>
+              <li>Centralised view of operational alarms and incidents</li>
+              <li>Connects to operational data sources (including Oracle DB)</li>
+              <li>Structured incident lifecycle: open &rarr; in progress &rarr; resolved</li>
+              <li>Reporting and trend analysis for recurring incident patterns</li>
+              <li>Accessible via browser with cloud-hosted frontend on S3/CloudFront</li>
+            </ul>
+          </div>
+        </div>
+        <div class="case-study-block" style="margin-top:1rem;">
+          <h4>&#127959; Architecture (Illustrative)</h4>
+          <div class="arch-diagram">
+            <div class="arch-title">Incident Management &mdash; Simplified Architecture</div>
+            <pre>&#160;&#160;Operational Data Sources
+&#160;&#160;&#160;&#160;&#8594; Oracle DB connector
+&#160;&#160;&#160;&#160;&#8594; Flask REST API (Python)
+&#160;&#160;&#160;&#160;&#8594; AWS ECS / Fargate (containerised)
+&#160;&#160;&#160;&#160;&#8594; S3 + CloudFront (frontend)
+&#160;&#160;&#160;&#160;&#160;&#160;&#8594; Browser UI (incident dashboard)</pre>
+            <p class="sanitised-note">&#8505;&#65039; Illustrative representation &mdash; no confidential company data shown.</p>
+          </div>
+        </div>
+        <div class="case-study-block" style="margin-top:1.5rem;">
+          <h4>&#128640; Tech Stack</h4>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Flask</span>
+            <span class="tech-tag">AWS ECS / Fargate</span>
+            <span class="tech-tag">Oracle DB</span>
+            <span class="tech-tag">S3 + CloudFront</span>
+          </div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-box"><div class="number">&#9729;&#65039;</div><div class="label">Cloud-hosted on AWS</div></div>
+          <div class="metric-box"><div class="number">&#128200;</div><div class="label">Centralised incident visibility</div></div>
+        </div>
+      </div>
+
+      <!-- Case Study 5: BI Modernisation -->
+      <div class="case-study">
+        <div class="case-study-label">Case Study #5 &mdash; BMW Group South Africa</div>
+        <h3>&#128202; BI Modernisation: Qlik Sense &rarr; Amazon QuickSight</h3>
+        <div class="case-study-grid">
+          <div class="case-study-block">
+            <h4>&#9888;&#65039; The Problem</h4>
+            <p>Existing business intelligence dashboards were built in Qlik Sense. As part of a cloud-first analytics strategy, these dashboards needed to be migrated to AWS-native Amazon QuickSight. The challenge was accurately rebuilding complex business logic, calculated metrics and data models in a new platform.</p>
+          </div>
+          <div class="case-study-block">
+            <h4>&#128161; The Solution</h4>
+            <p>A structured migration approach:</p>
+            <ul>
+              <li>Analyse existing Qlik data model and calculated fields</li>
+              <li>Understand business logic and metric definitions</li>
+              <li>Rebuild data model in QuickSight (datasets, joins, calculations)</li>
+              <li>Recreate calculated metrics (QuickSight calculated fields)</li>
+              <li>Rebuild visualisations and layout</li>
+              <li>Validate outputs against source dashboards</li>
+              <li>Stakeholder review and sign-off</li>
+              <li>Deployment and handover</li>
+            </ul>
+          </div>
+        </div>
+        <div class="case-study-block" style="margin-top:1rem;">
+          <h4>&#127959; Migration Workflow (Illustrative)</h4>
+          <div class="arch-diagram">
+            <div class="arch-title">BI Migration Flow</div>
+            <pre>&#160;&#160;Existing Qlik Sense Dashboard
+&#160;&#160;&#160;&#160;&#8594; [Analyse] Data model, calculated fields, business logic
+&#160;&#160;&#160;&#160;&#8594; [Rebuild] QuickSight datasets + data model
+&#160;&#160;&#160;&#160;&#8594; [Recreate] Calculated metrics + KPIs
+&#160;&#160;&#160;&#160;&#8594; [Rebuild] Visualisations + dashboard layout
+&#160;&#160;&#160;&#160;&#8594; [Validate] Results vs source dashboard
+&#160;&#160;&#160;&#160;&#8594; [Review] Stakeholder sign-off
+&#160;&#160;&#160;&#160;&#8594; Amazon QuickSight (live)</pre>
+            <p class="sanitised-note">&#8505;&#65039; Illustrative representation &mdash; no confidential company data or proprietary metrics shown.</p>
+          </div>
+        </div>
+        <div class="case-study-block" style="margin-top:1.5rem;">
+          <h4>&#128640; Tech Stack</h4>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
+            <span class="tech-tag">Amazon QuickSight</span>
+            <span class="tech-tag">Qlik Sense</span>
+            <span class="tech-tag">SQL</span>
+            <span class="tech-tag">AWS Glue</span>
+            <span class="tech-tag">Data modelling</span>
+            <span class="tech-tag">ETL</span>
+          </div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-box"><div class="number">&#9989;</div><div class="label">Successful cloud BI migration</div></div>
+          <div class="metric-box"><div class="number">&#128200;</div><div class="label">Validated metrics</div></div>
+        </div>
+      </div>
+
+      <!-- Case Study 6: AWS Serverless Pipeline -->
+      <div class="case-study">
+        <div class="case-study-label">Case Study #6 &mdash; AWS Hackathon &mdash; Certificate Awarded</div>
+        <h3>&#127942; AWS Serverless Data Pipeline</h3>
+        <div class="case-study-grid">
+          <div class="case-study-block">
+            <h4>&#9888;&#65039; The Challenge</h4>
+            <p>Design and build a complete, end-to-end serverless data pipeline — from raw data ingestion through ETL, cataloguing, querying and interactive analytics dashboard — all fully on AWS.</p>
+          </div>
+          <div class="case-study-block">
+            <h4>&#128161; The Solution</h4>
+            <p>A fully serverless architecture covering the complete data pipeline lifecycle:</p>
+            <ul>
+              <li>S3 bucket for raw data landing zone</li>
+              <li>Lambda-based ETL for data transformation</li>
+              <li>AWS Glue crawlers for schema discovery and cataloguing</li>
+              <li>Athena for serverless SQL querying</li>
+              <li>QuickSight embedded dashboards</li>
+              <li>Cognito authentication</li>
+              <li>React frontend to surface the dashboard</li>
+            </ul>
+          </div>
+        </div>
+        <div class="case-study-block" style="margin-top:1rem;">
+          <h4>&#127959; Architecture (Illustrative)</h4>
+          <div class="arch-diagram">
+            <div class="arch-title">Serverless Data Pipeline</div>
+            <pre>&#160;&#160;Raw Data &#8594; S3 (landing zone)
+&#160;&#160;&#160;&#160;&#8594; Lambda (ETL transformation)
+&#160;&#160;&#160;&#160;&#8594; S3 (processed zone)
+&#160;&#160;&#160;&#160;&#8594; AWS Glue (schema discovery + catalogue)
+&#160;&#160;&#160;&#160;&#8594; Athena (serverless SQL querying)
+&#160;&#160;&#160;&#160;&#8594; QuickSight (embedded dashboards)
+&#160;&#160;&#160;&#160;&#8594; Cognito (user authentication)
+&#160;&#160;&#160;&#160;&#8594; React SPA (end-user dashboard)</pre>
+            <p class="sanitised-note">&#8505;&#65039; Illustrative representation &mdash; no confidential company data shown.</p>
+          </div>
+        </div>
+        <div class="case-study-block" style="margin-top:1.5rem;">
+          <h4>&#128640; Tech Stack</h4>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
             <span class="tech-tag">S3</span>
             <span class="tech-tag">Lambda</span>
-            <span class="tech-tag">Glue</span>
+            <span class="tech-tag">AWS Glue</span>
             <span class="tech-tag">Athena</span>
             <span class="tech-tag">QuickSight</span>
             <span class="tech-tag">Cognito</span>
@@ -180,6 +393,12 @@
         </div>
       </div>
 
+      <div style="text-align:center;padding:3rem 1rem;border-top:1px solid var(--card-border);margin-top:2rem;">
+        <p style="color:var(--text-secondary);margin-bottom:1.5rem;font-size:1.05rem;">Interested in discussing any of these projects or my approach to engineering?</p>
+        <a href="contact.html" class="btn">Get In Touch &rarr;</a>
+        <a href="assets/files/Lungani_Zungu_CV.pdf" class="btn btn-secondary" download="Lungani_Zungu_CV.pdf" style="margin-left:1rem;">&#11015; Download CV</a>
+      </div>
+
     </div>
   </main>
 
@@ -189,8 +408,8 @@
         <p>&copy; 2026 Lungani Zungu. All rights reserved.</p>
         <div class="social-links">
           <a href="mailto:lunganizungu2018@gmail.com" class="social-btn" title="Email">&#128231;</a>
-          <a href="https://www.linkedin.com/in/lungani-zungu/" target="_blank" class="social-btn" title="LinkedIn">&#128188;</a>
-          <a href="https://github.com/2190lunga" target="_blank" class="social-btn" title="GitHub">&#128025;</a>
+          <a href="https://www.linkedin.com/in/lungani-zungu/" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn">&#128188;</a>
+          <a href="https://github.com/2190lunga" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub">&#128025;</a>
         </div>
       </div>
     </div>
@@ -199,4 +418,3 @@
   <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>
-

@@ -630,3 +630,414 @@
   border-radius: 8px;
   font-size: 0.85rem;
 }
+
+/* ── New project visual colour themes (added) ────────────── */
+.pv-timestudy  { background: linear-gradient(135deg, #0a1a10 0%, #14532d 50%, #22c55e 100%); }
+.pv-incident   { background: linear-gradient(135deg, #1a0a00 0%, #7c2d12 50%, #dc2626 100%); }
+.pv-bi         { background: linear-gradient(135deg, #001133 0%, #0c4a6e 50%, #0284c7 100%); }
+
+/* ── Project Snapshot Slideshow ─────────────────────────── */
+.slideshow-section {
+  margin: 5rem 0;
+}
+
+.slideshow-wrapper {
+  position: relative;
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.slideshow-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-primary);
+}
+
+.slideshow-track {
+  display: flex;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide {
+  min-width: 100%;
+  padding: 3rem;
+  box-sizing: border-box;
+}
+
+.slide-category {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--color-accent);
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.slide-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 2rem;
+  line-height: 1.25;
+}
+
+.slide-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.slide-col h4 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--color-accent);
+  margin-bottom: 0.8rem;
+}
+
+.slide-col p {
+  color: var(--color-text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+.slide-col ul {
+  color: var(--color-text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.8;
+  padding-left: 1.2rem;
+}
+
+.slide-arch {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(168, 85, 247, 0.12);
+  border-radius: 10px;
+  padding: 1.2rem 1.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  line-height: 1.9;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.slide-arch .arch-label {
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.slide-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.slide-outcome {
+  padding: 0.7rem 1.2rem;
+  border-left: 3px solid var(--color-success);
+  background: rgba(16, 185, 129, 0.07);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.88rem;
+  color: var(--color-success);
+  font-weight: 600;
+  margin-top: 1.5rem;
+}
+
+.slide-note {
+  font-size: 0.78rem;
+  color: var(--color-accent);
+  font-style: italic;
+  opacity: 0.65;
+  margin-top: 0.8rem;
+  display: block;
+}
+
+/* ── Slideshow Controls ─────────────────────────────────── */
+.slideshow-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 3rem 1.5rem;
+  border-top: 1px solid rgba(168, 85, 247, 0.1);
+}
+
+.slideshow-prev,
+.slideshow-next {
+  background: none;
+  border: 1px solid var(--color-card-border);
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  transition: var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slideshow-prev:hover,
+.slideshow-next:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: rgba(168, 85, 247, 0.08);
+}
+
+.slideshow-prev:disabled,
+.slideshow-next:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.slideshow-dots {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.slideshow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(168, 85, 247, 0.2);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-base);
+  padding: 0;
+}
+
+.slideshow-dot.active {
+  background: var(--color-accent);
+  width: 24px;
+  border-radius: 4px;
+}
+
+.slideshow-counter {
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── Education / Skills sections ─────────────────────────── */
+.education-section {
+  margin-bottom: 4rem;
+}
+
+.education-categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.edu-category {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: var(--transition-base);
+}
+
+.edu-category:hover {
+  border-color: rgba(168, 85, 247, 0.3);
+}
+
+.edu-category-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.edu-category-icon {
+  font-size: 2rem;
+}
+
+.edu-category-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.edu-item { margin-bottom: 0.5rem; }
+
+.edu-item-subtitle {
+  color: var(--color-accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.edu-item-date {
+  color: var(--color-text-secondary);
+  font-size: 0.82rem;
+  margin-top: 0.2rem;
+}
+
+/* ── Skills Section ─────────────────────────────────────── */
+.skills-section {
+  margin-bottom: 4rem;
+}
+
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.skill-chip {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: 12px;
+  padding: 0.8rem 1.4rem;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: var(--transition-base);
+}
+
+.skill-chip:hover {
+  border-color: rgba(168, 85, 247, 0.3);
+  color: var(--color-text-primary);
+}
+
+.skill-icon { font-size: 1.1rem; }
+
+/* ── Contact Components ─────────────────────────────────── */
+.contact-info { display: flex; flex-direction: column; gap: 1.2rem; }
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding: 1.2rem;
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: 12px;
+  transition: var(--transition-base);
+}
+
+.contact-item:hover {
+  border-color: rgba(168, 85, 247, 0.3);
+}
+
+.contact-icon { font-size: 1.5rem; line-height: 1; }
+
+.contact-details h3 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.3rem;
+}
+
+.contact-details a {
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: var(--transition-base);
+}
+
+.contact-details a:hover { color: var(--color-accent); }
+
+/* ── Contact Form ───────────────────────────────────────── */
+.contact-form { display: flex; flex-direction: column; }
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-group input,
+.form-group textarea {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--color-card-border);
+  border-radius: 10px;
+  padding: 0.9rem 1.2rem;
+  color: var(--color-text-primary);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  transition: var(--transition-base);
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1);
+}
+
+.form-group textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+/* Honeypot field — visually hidden from real users */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+
+/* ── CV Section ─────────────────────────────────────────── */
+.cv-section {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  text-align: center;
+  margin: 4rem 0;
+}
+
+.cv-section h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.cv-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ── Responsive — Slideshow ─────────────────────────────── */
+@media (max-width: 768px) {
+  .slide { padding: 2rem 1.5rem; }
+  .slide-body { grid-template-columns: 1fr; gap: 1.5rem; }
+  .slide-title { font-size: 1.4rem; }
+  .slideshow-controls { padding: 1rem 1.5rem; }
+}

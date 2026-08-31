@@ -20,6 +20,7 @@ import { Analytics }                                         from './modules/ana
 import { initContactForm }                                   from './modules/contact.js';
 import { renderProjects }                                    from './modules/projects-renderer.js';
 import { renderTestimonials }                                from './modules/testimonials-renderer.js';
+import { initSlideshow }                                     from './modules/slideshow.js';
 
 function initCvDownload(analytics) {
   const CV_PATH = 'assets/files/Lungani_Zungu_CV.pdf';
@@ -53,6 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   renderProjects();
   renderTestimonials();
+  initSlideshow();
   const analytics = new Analytics();
   analytics.trackPageView(getCurrentPageName());
   analytics.updateDashboard();
