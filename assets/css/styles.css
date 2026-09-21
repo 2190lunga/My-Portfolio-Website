@@ -1,13 +1,5 @@
-/*
- * styles.css  -  Entry Point
- * Purpose : Single import file that composes the three CSS modules.
- *           base.css -> tokens, reset, body, animations
- *           layout.css -> nav, hero, page, grids, footer, responsive
- *           components.css -> buttons, cards, forms, project visuals
- * Author  : Lungani Zungu
- */
-
+/* Entry point: tokens, layout, components, then final brand overrides. */
 @import url('base.css');
 @import url('layout.css');
 @import url('components.css');
-
+@import url('professional.css');

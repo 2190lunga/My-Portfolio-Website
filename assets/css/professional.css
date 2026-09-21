@@ -1,0 +1,52 @@
+/*
+ * professional.css
+ * Final visual layer for the portfolio. Keeps the existing component system
+ * intact while removing leftover neon-purple styling and noisy cyber effects.
+ */
+
+:root {
+  --professional-blue: #60a5fa;
+  --professional-blue-dark: #2563eb;
+  --professional-blue-soft: rgba(96, 165, 250, 0.12);
+  --professional-border: rgba(148, 163, 184, 0.2);
+}
+
+/* Replace legacy hard-coded purple accents with the blue brand system. */
+.btn::before { background: linear-gradient(90deg, transparent, var(--professional-blue-soft), transparent); }
+.btn:hover {
+  background: var(--professional-blue-soft);
+  box-shadow: 0 0 24px rgba(37, 99, 235, 0.2), inset 0 0 16px rgba(96, 165, 250, 0.05);
+}
+.btn-secondary, .btn--secondary { border-color: var(--color-accent-dark); color: var(--color-accent); }
+.btn-secondary:hover, .btn--secondary:hover { background: var(--professional-blue-soft); box-shadow: 0 0 24px rgba(37, 99, 235, 0.18); }
+
+.stat-card:hover, .project-card:hover, .edu-category:hover, .contact-item:hover {
+  border-color: rgba(96, 165, 250, 0.42);
+}
+.project-card:hover { box-shadow: 0 20px 55px rgba(15, 23, 42, 0.55); }
+.project-link-btn { border-color: var(--professional-border); }
+.project-link-btn:hover { background: var(--professional-blue-soft); }
+.tech-tag { background: var(--professional-blue-soft); border-color: rgba(96, 165, 250, 0.25); }
+.social-btn:hover { background: var(--professional-blue-soft); box-shadow: 0 5px 20px rgba(37, 99, 235, 0.15); }
+
+/* Neutralise project-specific neon palettes; retain visual differentiation. */
+.pv-workforce, .pv-ml, .pv-powerbi { background: linear-gradient(135deg, #172554, #1d4ed8 55%, #60a5fa); }
+.pv-jobcard, .pv-bi { background: linear-gradient(135deg, #0c4a6e, #0369a1 55%, #38bdf8); }
+.pv-rework, .pv-timestudy { background: linear-gradient(135deg, #134e4a, #0f766e 55%, #2dd4bf); }
+.pv-headcount, .pv-pipeline { background: linear-gradient(135deg, #1e3a8a, #1d4ed8 55%, #93c5fd); }
+.pv-takt, .pv-incident { background: linear-gradient(135deg, #334155, #475569 55%, #94a3b8); }
+.pv-attendance { background: linear-gradient(135deg, #164e63, #0e7490 55%, #67e8f9); }
+
+/* The scan line adds little value on a professional portfolio and distracts users. */
+.scan-line { display: none; }
+
+/* Better keyboard visibility and reduced-motion support. */
+:focus-visible { outline: 3px solid var(--professional-blue); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@media (max-width: 768px) {
+  .slide { padding: 2rem 1.25rem; }
+  .slideshow-controls { padding: 1rem 1.25rem 1.25rem; }
+}
