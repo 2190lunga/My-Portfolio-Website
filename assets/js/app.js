@@ -13,6 +13,7 @@ import { Analytics } from './modules/analytics.js';
 import { initContactForm } from './modules/contact.js';
 import { renderProjects } from './modules/projects-renderer.js';
 import { initSlideshow } from './modules/slideshow.js';
+import { initScrollExperience } from './modules/scroll-experience.js';
 
 const CV_PATH = 'assets/files/Lungani_Zungu_CV.pdf';
 
@@ -40,13 +41,13 @@ function initProjectTracking(analytics) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Navigation is foundational and gets its own guarded initialisation.
   runSafely('navigation', () => {
     setActiveNav();
     initMobileMenu();
     initNavigationEnhancements();
   });
 
+  runSafely('scroll experience', initScrollExperience);
   runSafely('project rendering', renderProjects);
   runSafely('project slideshow', initSlideshow);
 
@@ -60,6 +61,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initProjectTracking(analytics);
   });
 
-  // Contact remains usable even when localStorage, analytics, or remote stats fail.
   runSafely('contact form', () => initContactForm(analytics));
 });
