@@ -1,0 +1,28 @@
+/* Navigation and reliability refinements */
+
+/* Give the menu button a predictable, accessible appearance. */
+.mobile-menu-btn {
+  min-width: 44px;
+  min-height: 44px;
+  line-height: 1;
+}
+
+.nav-links a[aria-current='page'] { color: var(--color-accent); }
+
+/* Do not advertise clickability for cards that are not links. */
+.project-card { cursor: default; }
+.project-link-btn { cursor: pointer; }
+
+.form-fallback-link {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+button:disabled { cursor: wait; opacity: 0.7; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page { animation: none; }
+  .project-card:hover, .stat-card:hover, .contact-item:hover { transform: none; }
+}

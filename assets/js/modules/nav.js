@@ -1,66 +1,124 @@
 /**
- * modules/nav.js
- * ─────────────────────────────────────────────────────────
- * Purpose : Navigation concerns only.
- *           - Sets the active link based on current page
- *           - Toggles the mobile hamburger menu
- *
- * Author  : Lungani Zungu
- * ─────────────────────────────────────────────────────────
+ * Navigation module.
+ * Progressive enhancement only: every anchor remains a normal browser link if
+ * JavaScript or a prefetch request is unavailable.
  */
 
-/** Map from filename to data-page attribute value */
 const PAGE_MAP = {
-  'index.html':        'home',
-  'about.html':        'about',
-  'projects.html':     'projects',
+  '': 'home',
+  'index.html': 'home',
+  'about.html': 'about',
+  'projects.html': 'projects',
   'case-studies.html': 'case-studies',
-  'blog.html':         'blog',
-  'contact.html':      'contact',
-  'analytics.html':    'analytics',
+  'blog.html': 'blog',
+  'contact.html': 'contact',
+  'analytics.html': 'analytics',
 };
 
-/**
- * Derive the current page name from the URL pathname.
- * Falls back to 'home' for the root path.
- * @returns {string} Page name (e.g. 'projects')
- */
-export function getCurrentPageName() {
-  const file = window.location.pathname.split('/').pop() || 'index.html';
-  return (PAGE_MAP[file] ?? file.replace('.html', '')) || 'home';
+const INTERNAL_LINK_SELECTOR = 'a[href]';
+
+function normalisePath(value) {
+  try {
+    const url = new URL(value, window.location.href);
+    if (url.origin !== window.location.origin) return null;
+    return url.pathname.replace(/\/+$/, '').split('/').pop() || '';
+  } catch {
+    return null;
+  }
 }
 
-/**
- * Add `.active` class to the nav link matching the current page.
- * Uses data-page attributes so it works with any URL structure.
- */
+export function getCurrentPageName() {
+  const file = normalisePath(window.location.href) ?? '';
+  return PAGE_MAP[file] ?? file.replace(/\.html$/, '') || 'home';
+}
+
 export function setActiveNav() {
   const activeKey = getCurrentPageName();
-  document.querySelectorAll('.nav-links a').forEach((link) => {
-    link.classList.toggle('active', link.dataset.page === activeKey);
+  document.querySelectorAll('.nav-links a[data-page]').forEach((link) => {
+    const active = link.dataset.page === activeKey;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
   });
 }
 
-/**
- * Wire up the mobile hamburger toggle.
- * Toggles the `.active` class on #navLinks.
- */
-export function initMobileMenu() {
-  const btn      = document.getElementById('mobileMenuBtn');
-  const navLinks = document.getElementById('navLinks');
-  if (!btn || !navLinks) return;
+function closeMenu(button, links) {
+  links?.classList.remove('active');
+  button?.setAttribute('aria-expanded', 'false');
+  button?.setAttribute('aria-label', 'Open navigation menu');
+}
 
-  btn.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('active');
-    // Accessibility: reflect open/closed state
-    btn.setAttribute('aria-expanded', String(isOpen));
+export function initMobileMenu() {
+  const button = document.getElementById('mobileMenuBtn');
+  const links = document.getElementById('navLinks');
+  if (!button || !links || button.dataset.initialized === 'true') return;
+
+  button.dataset.initialized = 'true';
+  button.type = 'button';
+  button.setAttribute('aria-controls', 'navLinks');
+  button.setAttribute('aria-expanded', 'false');
+  button.setAttribute('aria-label', 'Open navigation menu');
+
+  button.addEventListener('click', () => {
+    const open = links.classList.toggle('active');
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
   });
 
-  // Close menu on nav link click (mobile UX)
-  navLinks.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('active');
-      btn.setAttribute('aria-expanded', 'false');
-    });
+  links.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => closeMenu(button, links));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeMenu(button, links);
+      button.focus();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!links.contains(event.target) && !button.contains(event.target)) {
+      closeMenu(button, links);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) closeMenu(button, links);
+  });
+}
+
+function isNavigableInternalLink(link) {
+  if (link.target === '_blank' || link.hasAttribute('download')) return false;
+  const href = link.getAttribute('href');
+  if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return false;
+  return normalisePath(href) !== null;
+}
+
+/** Prefetch likely next pages without changing normal navigation behaviour. */
+export function initNavigationEnhancements() {
+  const links = [...document.querySelectorAll(INTERNAL_LINK_SELECTOR)].filter(isNavigableInternalLink);
+  if (!links.length) return;
+
+  const prefetched = new Set();
+  const prefetch = (link) => {
+    const href = link.href;
+    if (prefetched.has(href)) return;
+    prefetched.add(href);
+    const preload = document.createElement('link');
+    preload.rel = 'prefetch';
+    preload.href = href;
+    preload.as = 'document';
+    document.head.appendChild(preload);
+  };
+
+  links.forEach((link) => {
+    link.addEventListener('pointerenter', () => prefetch(link), { once: true });
+    link.addEventListener('focus', () => prefetch(link), { once: true });
+  });
+
+  // Restore the visitor's scroll position when using browser back/forward.
+  window.addEventListener('pageshow', () => {
+    const hash = window.location.hash;
+    if (hash) document.querySelector(hash)?.scrollIntoView({ block: 'start' });
   });
 }

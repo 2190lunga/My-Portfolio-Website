@@ -1,45 +1,65 @@
 /**
  * Application entry point.
- * Each feature initialises only when its relevant markup exists, so a broken
- * optional section cannot prevent navigation, contact, or project rendering.
+ * Optional features are guarded independently so one unavailable service or
+ * malformed optional widget never prevents the rest of the portfolio loading.
  */
-import { setActiveNav, initMobileMenu, getCurrentPageName } from './modules/nav.js';
+import {
+  setActiveNav,
+  initMobileMenu,
+  initNavigationEnhancements,
+  getCurrentPageName,
+} from './modules/nav.js';
 import { Analytics } from './modules/analytics.js';
 import { initContactForm } from './modules/contact.js';
 import { renderProjects } from './modules/projects-renderer.js';
 import { initSlideshow } from './modules/slideshow.js';
 
+const CV_PATH = 'assets/files/Lungani_Zungu_CV.pdf';
+
+function runSafely(label, callback) {
+  try {
+    return callback();
+  } catch (error) {
+    console.info(`[Portfolio] ${label} unavailable:`, error);
+    return undefined;
+  }
+}
+
 function initCvDownload(analytics) {
-  const links = document.querySelectorAll('[href="assets/files/Lungani_Zungu_CV.pdf"]');
-  links.forEach((link) => {
-    link.addEventListener('click', () => analytics.trackAction('cv_download'));
+  document.querySelectorAll(`a[href="${CV_PATH}"]`).forEach((link) => {
+    link.addEventListener('click', () => analytics?.trackAction('cv_download'));
   });
 }
 
 function initProjectTracking(analytics) {
   document.querySelectorAll('[data-project]').forEach((card) => {
-    card.addEventListener('click', () => analytics.trackAction('project_click', card.dataset.project));
+    card.addEventListener('click', () => {
+      analytics?.trackAction('project_click', card.dataset.project);
+    });
   });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  setActiveNav();
-  initMobileMenu();
-  renderProjects();
-  initSlideshow();
+  // Navigation is foundational and gets its own guarded initialisation.
+  runSafely('navigation', () => {
+    setActiveNav();
+    initMobileMenu();
+    initNavigationEnhancements();
+  });
 
-  // Analytics is optional: private-mode/storage restrictions must not break UX.
-  let analytics;
-  try {
+  runSafely('project rendering', renderProjects);
+  runSafely('project slideshow', initSlideshow);
+
+  let analytics = null;
+  runSafely('analytics', () => {
     analytics = new Analytics();
     analytics.trackPageView(getCurrentPageName());
     analytics.updateDashboard();
-    analytics.loadGlobalStats();
+    void analytics.loadGlobalStats();
     initCvDownload(analytics);
     initProjectTracking(analytics);
-    initContactForm(analytics);
-  } catch (error) {
-    console.info('[Portfolio] Optional analytics unavailable:', error);
-    initContactForm(null);
-  }
+  });
+
+  // Contact remains usable even when localStorage, analytics, or remote stats fail.
+  runSafely('contact form', () => initContactForm(analytics));
 });
