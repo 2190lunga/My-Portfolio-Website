@@ -1,7 +1,5 @@
-/* Entry point: tokens, layout, components, brand, navigation, and scroll UX. */
+/* Entry point: preserve the existing design system, then apply the professional layer. */
 @import url('base.css');
 @import url('layout.css');
 @import url('components.css');
 @import url('professional.css');
-@import url('navigation.css');
-@import url('scroll-experience.css');

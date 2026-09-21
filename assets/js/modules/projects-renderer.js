@@ -1,103 +1,64 @@
 /**
- * modules/projects-renderer.js
- * ─────────────────────────────────────────────────────────
- * Purpose : Reads PROJECTS data and renders project cards
- *           into #projects-grid.  Keeps projects.html clean
- *           (no hardcoded HTML cards).
- *
- * Why data-driven? Updating a project means editing the data
- * array once — not hunting through HTML markup.
- *
- * Author  : Lungani Zungu
- * ─────────────────────────────────────────────────────────
+ * Data-driven project card renderer.
+ * A malformed optional project is skipped rather than preventing every other
+ * project from appearing. The page receives a useful fallback if all data is
+ * unavailable, instead of showing an empty section.
  */
-
 import { PROJECTS } from '../data/projects.js';
 
-/**
- * Build the bar-chart SVG silhouette for a project banner.
- * @param {number[]} heights - Array of 8 percentage heights
- * @returns {string} HTML string for .pv-bars
- */
-const buildBars = (heights) =>
-  `<div class="pv-bars" aria-hidden="true">
-    ${heights.map((h) => `<span style="height:${h}%"></span>`).join('')}
+const escapeHtml = (value) => String(value ?? '').replace(/[&<>'"]/g, (char) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;',
+}[char]));
+
+const buildBars = (heights = []) => `
+  <div class="pv-bars" aria-hidden="true">
+    ${heights.slice(0, 12).map((height) => `<span style="height:${Math.max(4, Math.min(100, Number(height) || 4))}%"></span>`).join('')}
   </div>`;
 
-/**
- * Build tech tag pills from an array of technology strings.
- * @param {string[]} techList
- * @returns {string} HTML string
- */
-const buildTechTags = (techList) =>
-  techList.map((t) => `<span class="tech-tag">${t}</span>`).join('');
+const buildTechTags = (items = []) => items.map((item) => `<span class="tech-tag">${escapeHtml(item)}</span>`).join('');
 
-/**
- * Build link buttons for a project card.
- * @param {Object[]} links
- * @returns {string} HTML string
- */
-const buildLinks = (links) =>
-  links
-    .map(({ label, href, external }) => {
-      if (!href) {
-        // Non-clickable badge (e.g. "Internal System")
-        return `<span class="project-link-btn" aria-label="Internal system — not publicly accessible">${label}</span>`;
-      }
-      const target = external ? ' target="_blank" rel="noopener noreferrer"' : '';
-      return `<a href="${href}"${target} class="project-link-btn">${label}</a>`;
-    })
-    .join('');
+const buildLinks = (links = []) => links.map(({ label, href, external }) => {
+  const safeLabel = escapeHtml(label);
+  if (!href) return `<span class="project-link-btn" aria-label="Internal system — not publicly accessible">${safeLabel}</span>`;
+  const safeHref = escapeHtml(href);
+  const target = external ? ' target="_blank" rel="noopener noreferrer"' : '';
+  return `<a href="${safeHref}"${target} class="project-link-btn">${safeLabel}</a>`;
+}).join('');
 
-/**
- * Build an optional hackathon badge for the project title.
- * @param {string|undefined} badge
- * @returns {string} HTML string (empty if no badge)
- */
-const buildBadge = (badge) =>
-  badge
-    ? `<span style="font-size:0.75rem;background:rgba(249,115,22,0.15);border:1px solid rgba(249,115,22,0.3);color:#f97316;padding:0.2rem 0.6rem;border-radius:12px;margin-left:0.5rem;vertical-align:middle;">${badge}</span>`
-    : '';
+function isProject(value) {
+  return value && typeof value === 'object' && value.id && value.title && value.problem && value.solution;
+}
 
-/**
- * Render a single project as an HTML card string.
- * @param {import('../data/projects.js').Project} project
- * @returns {string} Complete project card HTML
- */
-const buildProjectCard = (project) => `
-  <article class="project-card" aria-label="${project.title}">
-    <div class="project-visual ${project.visualClass}">
-      ${buildBars(project.bars)}
-      <span class="pv-icon" aria-hidden="true">${project.icon}</span>
-    </div>
+function buildProjectCard(project) {
+  const resultExtra = String(project.resultExtra ?? '').replace(/^\s*·\s*/, '');
+  return `
+    <article class="project-card" data-project="${escapeHtml(project.id)}" aria-label="${escapeHtml(project.title)}">
+      <div class="project-visual ${escapeHtml(project.visualClass)}">
+        ${buildBars(project.bars)}
+        <span class="pv-icon" aria-hidden="true">${escapeHtml(project.icon)}</span>
+      </div>
+      <h3 class="project-title">${escapeHtml(project.title)}${project.badge ? ` <span class="project-badge">${escapeHtml(project.badge)}</span>` : ''}</h3>
+      <p class="project-label">The ${project.status === 'in-development' ? 'Challenge' : 'Problem'}</p>
+      <p class="project-description">${escapeHtml(project.problem)}</p>
+      <p class="project-label">The Solution</p>
+      <p class="project-description" style="margin-bottom:0;">${escapeHtml(project.solution)}</p>
+      <p class="project-result">${escapeHtml(project.result)}${resultExtra ? ` <span>· ${escapeHtml(resultExtra)}</span>` : ''}</p>
+      <div class="project-tech">${buildTechTags(project.tech)}</div>
+      <div class="project-links">${buildLinks(project.links)}</div>
+    </article>`;
+}
 
-    <h3 class="project-title">
-      ${project.title}${buildBadge(project.badge)}
-    </h3>
-
-    <p class="project-label">The ${project.status === 'in-development' ? 'Challenge' : 'Problem'}</p>
-    <p class="project-description">${project.problem}</p>
-
-    <p class="project-label">The Solution</p>
-    <p class="project-description" style="margin-bottom:0;">${project.solution}</p>
-
-    <p class="project-result" ${project.resultStyle ? `style="${project.resultStyle}"` : ''}>
-      ${project.result} <span>· ${project.resultExtra.replace('· ', '')}</span>
-    </p>
-
-    <div class="project-tech">${buildTechTags(project.tech)}</div>
-
-    <div class="project-links">${buildLinks(project.links)}</div>
-  </article>
-`;
-
-/**
- * Mount all project cards into the #projects-grid container.
- * Fails silently when the container is absent (other pages).
- */
 export function renderProjects() {
   const grid = document.getElementById('projects-grid');
   if (!grid) return;
 
-  grid.innerHTML = PROJECTS.map(buildProjectCard).join('');
+  try {
+    const validProjects = Array.isArray(PROJECTS) ? PROJECTS.filter(isProject) : [];
+    grid.innerHTML = validProjects.length
+      ? validProjects.map(buildProjectCard).join('')
+      : '<p class="project-render-error" role="status">Projects are temporarily unavailable. Please check back shortly.</p>';
+  } catch (error) {
+    console.error('[Projects] Could not render project cards:', error);
+    grid.innerHTML = '<p class="project-render-error" role="status">Projects are temporarily unavailable. Please check back shortly.</p>';
+  }
 }
