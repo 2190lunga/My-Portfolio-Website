@@ -1,186 +1,80 @@
-# Lungani Zungu — Portfolio Website
+# Lungani Zungu: Portfolio Website
 
-> **Software Engineer · AWS Serverless · React · Node.js · Python**
-> Production-grade portfolio site built with semantic HTML5, modular CSS, and vanilla ES Modules.
+Software Engineer & Data Professional. A static, framework-free portfolio built with semantic HTML, modular CSS and vanilla ES modules, hosted on GitHub Pages.
 
-[![Live Site](https://img.shields.io/badge/Live-2190lunga.github.io-a855f7?style=flat-square&logo=github)](https://2190lunga.github.io/My-Portfolio-Website/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+Live: https://2190lunga.github.io/My-Portfolio-Website/
 
----
-
-## Screenshot
-
-> _Place a screenshot or screen recording here once deployed._
-> Suggested tool: [Lightshot](https://app.prntscr.com/) or [Gyazo](https://gyazo.com/)
-
----
-
-## Features
-
-| Feature | Detail |
-|---|---|
-| **Data-driven projects** | 9 project cards rendered from a JS array — add a project by editing one object |
-| **Modular CSS** | Split into `base.css` (tokens), `layout.css` (structure), `components.css` (UI) |
-| **ES Module JS** | `app.js` imports from `nav.js`, `analytics.js`, `contact.js`, and renderer modules |
-| **Semantic HTML5** | `<header>`, `<main>`, `<section>`, `<article>`, `<footer>` — no div soup |
-| **CSS custom properties** | All colours/transitions defined as variables — single-file theming |
-| **BEM naming** | `.btn`, `.btn--secondary`, `.project-card`, `.project-card__title` pattern |
-| **Responsive design** | Mobile-first breakpoints at 768px and 480px |
-| **Contact form** | Submits to Google Apps Script — zero server cost, lands in Gmail |
-| **Analytics** | localStorage session tracking + Google Apps Script event log |
-| **Honeypot anti-spam** | Hidden `#website` field silently blocks bots |
-| **SEO meta tags** | Open Graph + Twitter Card on every page |
-| **Favicon** | SVG favicon with "LZ" gradient initials |
-| **Sitemap + robots.txt** | Correct priority weighting, analytics page excluded from crawl |
-
----
-
-## File Structure
+## Structure
 
 ```
-my-portfolio-website/
-+-- index.html             # Home — hero, stats, what I do, testimonials
-+-- about.html             # Experience timeline + education + tech stack
-+-- projects.html          # 9 production project cards (data-driven)
-+-- case-studies.html      # 3 deep-dive case studies with metrics
-+-- blog.html              # 6 article preview cards
-+-- contact.html           # Contact form (Google Apps Script backend)
-+-- analytics.html         # Site analytics dashboard (private)
-¦
-+-- assets/
-¦   +-- css/
-¦   ¦   +-- styles.css     ? Entry point (@imports the three modules below)
-¦   ¦   +-- base.css       ? Design tokens, CSS variables, reset, animations
-¦   ¦   +-- layout.css     ? Nav, hero, page grid, footer, responsive
-¦   ¦   +-- components.css ? Buttons, cards, forms, project visuals
-¦   ¦
-¦   +-- js/
-¦   ¦   +-- app.js         ? ES Module entry point (imports all modules)
-¦   ¦   +-- data/
-¦   ¦   ¦   +-- projects.js      ? Source-of-truth array of 9 project objects
-¦   ¦   ¦   +-- testimonials.js  ? Source-of-truth array of testimonials
-¦   ¦   +-- modules/
-¦   ¦       +-- nav.js               ? Active nav link + mobile menu
-¦   ¦       +-- analytics.js         ? Session tracking + backend reporting
-¦   ¦       +-- contact.js           ? Form submission + honeypot
-¦   ¦       +-- projects-renderer.js ? Builds project cards from data array
-¦   ¦       +-- testimonials-renderer.js ? Builds testimonial cards
-¦   ¦
-¦   +-- files/
-¦   ¦   +-- Lungani_Zungu_CV.pdf  ? Place your PDF here
-¦   +-- images/
-¦   ¦   +-- profile.jpg
-¦   ¦   +-- favicon.svg
-¦   ¦   +-- og-image.svg
-¦   +-- backend/
-¦       +-- server.js      ? Express static file server (local dev only)
-¦       +-- package.json
-¦
-+-- sitemap.xml
-+-- robots.txt
-+-- README.md
+index.html            Main scroll-driven portfolio (home, about, experience, projects, capabilities, skills, education, how I work, contact)
+projects.html         All projects (rendered from data/projects.js)
+case-studies.html     Work Organisation Toolset, DS&R Scrap Analytics, Betting Analytics & BI
+privacy.html          Privacy notice for the contact form
+blog.html             Placeholder (noindex, not linked); to be revisited once real articles exist
+about.html            Redirects to index.html#about
+contact.html          Redirects to index.html#contact
+
+assets/css/           base.css (tokens, reset), layout.css (header, sections, grids), components.css
+assets/js/app.js      Entry point
+assets/js/site-config.js        CV switch (see below)
+assets/js/data/projects.js      Single source of truth for project cards
+assets/js/data/solutions.js     Solution Explorer content
+assets/js/modules/    nav.js, lens.js, solutions.js, projects-renderer.js, contact.js, dom.js
+assets/backend/       google-apps-script.js (contact backend source), server.js (optional local static server)
 ```
 
----
+## Run locally
 
-## How to Run Locally
-
-### Requirements
-- [Node.js 18+](https://nodejs.org/)
-
-### Steps
+ES modules must be served over HTTP (not `file://`):
 
 ```bash
-# 1. Clone the repo
-git clone https://github.com/2190lunga/My-Portfolio-Website.git
-cd My-Portfolio-Website
+npx http-server . -p 8080 -c-1
+```
 
-# 2. Install backend dependencies
-cd assets/backend
+## Tests
+
+```bash
 npm install
-
-# 3. Start the server
-node server.js
-
-# 4. Open in browser
-# http://localhost:5000
+npm test
 ```
 
-> **Note:** The site uses ES Modules (`type="module"`) — it must be served over HTTP, not opened as a file:// URL.
+`tests/site.test.mjs` serves the repo on a random port, drives Edge or Chrome (set `BROWSER_PATH` if it is not found) and checks: rendered text (no `[object HTML`, `undefined` or `null`), featured and additional project cards, case-study URLs, raw-source links, navigation and scroll-spy, role lens, mobile widths (320 and 375px), the CV link, the contact form (backend stubbed, nothing is sent) and four recruiter-scenario signal checks.
 
----
+## Theme
 
-## Adding or Updating a Project
+The whole site uses one deep-navy theme. Colours and spacing are tokens at the top of `assets/css/base.css`.
 
-Edit **one object** in `assets/js/data/projects.js`. The DOM rebuilds automatically.
+## Editing content
 
-```js
-// assets/js/data/projects.js
-{
-  id:           'my-new-project',
-  icon:         '??',
-  visualClass:  'pv-workforce',   // CSS colour theme
-  bars:         [40, 70, 55, 90, 65, 80, 50, 75],  // banner chart heights
-  title:        'My New Project',
-  status:       'live',           // 'live' | 'in-development'
-  problem:      'What problem did you solve?',
-  solution:     'How did you solve it?',
-  result:       '? Key metric here',
-  resultExtra:  '· Supporting detail',
-  tech:         ['React', 'AWS Lambda'],
-  links:        [{ label: '?? Internal System', href: null }],
-},
-```
+- **Projects:** edit `assets/js/data/projects.js`. Ownership wording is deliberate: "Developed" only where direct personal development is established, "Contributed to" for shared implementations, "Supported" for operational, reporting, migration and security work. Public descriptions are sanitised (no internal system names, screenshots or company data).
+- **Role lens:** items opt in with `data-lens-tags="software data bi cloud ds"`. Nothing is hidden; matching items are emphasised and moved first.
+- **CV:** the hero and contact buttons download `assets/files/Lungani_Zungu_CV.pdf`. To replace the CV, overwrite that file; no code change is needed. Setting `cvPublished: false` in `assets/js/site-config.js` turns both buttons into an email request instead.
+- **Solution Explorer:** edit `assets/js/data/solutions.js` (problem, question, six-step approach, evidence links, capabilities).
+- **Navigation:** sections on `index.html` carry `data-nav`; the scroll-spy highlights the matching header link.
 
----
+## Contact backend (Google Apps Script)
 
-## Deployment (GitHub Pages)
+The form posts to a Google Apps Script web app which validates the message, stores it in a Google Sheet, then emails a notification. Only `type: "contact"` is accepted; `GET` returns a static status and never any stored data. No secrets live in the front end.
 
-```bash
-git add .
-git commit -m "feat: update portfolio"
-git push origin main
-```
+To deploy or update it:
 
-Then in GitHub ? Settings ? Pages ? Source: `main` branch ? `/` (root).
+1. Open the Apps Script project and replace its code with `assets/backend/google-apps-script.js`.
+2. Project Settings > Script properties: set `SHEET_ID` (the spreadsheet ID) and `NOTIFY_EMAIL` (the address that receives notifications).
+3. In the editor, run `getMessagesSheet` once and approve the Spreadsheet and Mail permissions.
+4. Deploy > Manage deployments > edit the existing Web app deployment > Version: New version > Deploy. Keep "Execute as: Me" and "Who has access: Anyone". The URL does not change.
+5. Check: opening the `/exec` URL should show only `{"ok":true}`. Send a test message from the site and confirm a new row in the `Messages` tab (Notification = `sent`) and an email in the notification inbox.
+6. Review and purge the old `Events` and `Contact` tabs, and check the sheet's sharing settings.
+7. Optional: add a monthly time-driven trigger for `purgeExpiredMessages` to enforce the 12-month retention stated in the privacy notice.
 
-Live URL: `https://2190lunga.github.io/My-Portfolio-Website/`
+## Privacy and analytics
 
----
+Behavioural analytics and advertising cookies are disabled. `app.js` removes the keys written by the retired analytics module (`portfolio_analytics`, `portfolio_session`); that cleanup can be deleted in a later release.
 
-## Pending Setup
+## Environment files
 
-| Item | Action required |
-|---|---|
-| **CV PDF** | Place `Lungani_Zungu_CV.pdf` in `assets/files/` |
-| **Profile photo** | Place `profile.jpg` in `assets/images/` |
-| **GA4 ID** | Replace `G-XXXXXXXXXX` in all HTML files with your real Measurement ID |
-| **Custom domain** | Add `CNAME` file with your domain; configure in GitHub Pages settings |
+`.env` files are ignored by git. `assets/backend/.env.example` lists the only variable the optional local server reads (`PORT`). A mail credential committed in earlier history must be treated as exposed and rotated; removing a file from the latest commit does not remove it from history.
 
----
+## Changing the domain
 
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Frontend | HTML5 · CSS3 (custom properties, grid, flexbox) · Vanilla JS (ES2022 modules) |
-| Fonts | Outfit · JetBrains Mono (Google Fonts) |
-| Backend (local) | Node.js · Express (static file server only) |
-| Contact | Google Apps Script (free, no server) |
-| Analytics | localStorage + Google Apps Script event log |
-| Hosting target | GitHub Pages |
-
----
-
-## Coding Standards Applied
-
-- **Single Responsibility**: each JS file has one job
-- **No magic numbers**: all colours and values are CSS custom properties
-- **BEM class naming**: `.btn`, `.btn--secondary`, `.project-card`
-- **Semantic HTML5**: `<section>`, `<article>`, `<main>`, `<footer>` — no div soup
-- **Data-driven rendering**: project cards and testimonials built from data arrays
-- **Comments explain *why*, not what**: inline comments justify decisions
-
----
-
-*© 2026 Lungani Zungu*
+Canonical, Open Graph and sitemap URLs currently use `https://2190lunga.github.io/My-Portfolio-Website/`. To move to a custom domain, replace that base URL in the HTML `<head>` of each page, `sitemap.xml` and `robots.txt`, and add a `CNAME` file.
