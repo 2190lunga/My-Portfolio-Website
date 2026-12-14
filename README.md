@@ -75,6 +75,10 @@ Behavioural analytics and advertising cookies are disabled. `app.js` removes the
 
 `.env` files are ignored by git. `assets/backend/.env.example` lists the only variable the optional local server reads (`PORT`). A mail credential committed in earlier history must be treated as exposed and rotated; removing a file from the latest commit does not remove it from history.
 
+## Deployment
+
+The site is static and has no build step. `vercel.json` (for Vercel) sets security headers, cache rules and clean URLs; on GitHub Pages it is ignored. Either host serves the repository root.
+
 ## Changing the domain
 
 Canonical, Open Graph and sitemap URLs currently use `https://2190lunga.github.io/My-Portfolio-Website/`. To move to a custom domain, replace that base URL in the HTML `<head>` of each page, `sitemap.xml` and `robots.txt`, and add a `CNAME` file.
