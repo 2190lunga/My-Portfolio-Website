@@ -3,200 +3,264 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Case Studies - Lungani Zungu | Detailed Project Breakdowns</title>
-  <meta name="description" content="Detailed case studies of production systems built by Lungani Zungu at BMW Group. Problem, solution, impact, and technology breakdown." />
+  <title>Case Studies | Lungani Zungu, Software Engineer &amp; Data Professional</title>
+  <meta name="description" content="Three case studies by Lungani Zungu: the Work Organisation Toolset, a Betting Analytics &amp; BI case study and DS&amp;R Scrap Analytics, with the problem, approach, role and limits of each." />
+  <meta name="author" content="Lungani Zungu" />
+  <link rel="canonical" href="https://2190lunga.github.io/My-Portfolio-Website/case-studies.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lungani Zungu" />
   <meta property="og:title" content="Case Studies | Lungani Zungu" />
-  <meta property="og:description" content="How I built 9 production systems at BMW Group  detailed breakdowns with real metrics." />
-  <meta property="og:image" content="https://2190lunga.github.io/My-Portfolio-Website/assets/images/og-image.svg" />
+  <meta property="og:description" content="Software, business intelligence and data analytics case studies, with the problem, approach, role and limits of each." />
+  <meta property="og:url" content="https://2190lunga.github.io/My-Portfolio-Website/case-studies.html" />
+  <meta property="og:image" content="https://2190lunga.github.io/My-Portfolio-Website/assets/images/profile.jpg" />
+  <meta property="og:image:alt" content="Portrait of Lungani Zungu" />
+  <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css" />
-  <style>
-    .case-study { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 3rem; margin-bottom: 3rem; position: relative; overflow: hidden; }
-    .case-study::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gradient-primary); }
-    .case-study-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px; color: var(--neon-cyan); margin-bottom: 0.5rem; font-weight: 600; }
-    .case-study h3 { font-size: 1.8rem; font-weight: 700; color: #fff; margin-bottom: 1.5rem; }
-    .case-study-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0; }
-    .case-study-block h4 { color: var(--neon-cyan); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.8rem; }
-    .case-study-block p, .case-study-block li { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.8; }
-    .case-study-block ul { padding-left: 1.2rem; }
-    .metric-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
-    .metric-box { background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 10px; padding: 1rem 1.5rem; text-align: center; }
-    .metric-box .number { font-size: 1.8rem; font-weight: 800; color: #10b981; }
-    .metric-box .label { font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.3rem; }
-    @media (max-width: 768px) { .case-study-grid { grid-template-columns: 1fr; } }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500..700&family=Geist+Mono:wght@400..500&family=Inter:wght@400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
 </head>
-<body>
-  <div class="cyber-bg"></div>
-  <div class="scan-line"></div>
+<body data-nav-current="projects">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav>
-    <div class="nav-container">
-      <div class="logo">
-        <img src="assets/images/profile.jpg" alt="Lungani Zungu" class="nav-profile-img"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-        <div class="nav-profile-fallback" style="display:none;">LZ</div>
-      </div>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="index.html" data-page="home">Home</a></li>
-        <li><a href="about.html" data-page="about">About</a></li>
-        <li><a href="projects.html" data-page="projects">Projects</a></li>
-        <li><a href="case-studies.html" data-page="case-studies">Case Studies</a></li>
-        <li><a href="blog.html" data-page="blog">Blog</a></li>
-        <li><a href="contact.html" data-page="contact">Contact</a></li>
-        <li><a href="analytics.html" data-page="analytics">Analytics</a></li>
-      </ul>
-      <button class="mobile-menu-btn" id="mobileMenuBtn">&#9776;</button>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html#home">
+        <span class="brand__mark" aria-hidden="true">LZ</span>
+        <span class="brand__name">Lungani Zungu</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html#home" data-nav="home">Home</a></li>
+          <li><a class="site-nav__link" href="index.html#about" data-nav="about">About</a></li>
+          <li><a class="site-nav__link" href="index.html#experience" data-nav="experience">Experience</a></li>
+          <li><a class="site-nav__link" href="projects.html" data-nav="projects">Projects</a></li>
+          <li><a class="site-nav__link" href="index.html#skills" data-nav="skills">Skills</a></li>
+          <li><a class="site-nav__link" href="index.html#education" data-nav="education">Education</a></li>
+          <li><a class="site-nav__link" href="index.html#contact" data-nav="contact">Contact</a></li>
+        </ul>
+      </nav>
     </div>
-  </nav>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
 
-  <main class="page">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Deep Dives</span>
-        <h2 class="section-title">Case Studies</h2>
-        <p style="color: var(--text-secondary); margin-top: 1rem; max-width: 600px; margin-left: auto; margin-right: auto;">Detailed breakdowns of production systems I built - the problem, my approach, and measurable results.</p>
+  <main id="main" tabindex="-1">
+    <section class="section page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <p class="breadcrumb"><a href="index.html#projects">&larr; Back to the portfolio</a></p>
+        <p class="eyebrow">Case studies</p>
+        <h1 id="page-title">Three projects in detail</h1>
+        <p class="lead">Each case study covers the problem, my role, the approach and the limits of what the work shows. Descriptions are sanitised: no internal system names, screenshots or company data are shown.</p>
+        <ul class="link-list">
+          <li><a href="#work-organisation-toolset">Work Organisation Toolset</a></li>
+          <li><a href="#betting-analytics-bi">Betting Analytics &amp; BI</a></li>
+          <li><a href="#ds-r-scrap-analytics">DS&amp;R Scrap Analytics</a></li>
+        </ul>
       </div>
+    </section>
 
-      <!-- Case Study 1: Work Organisation Toolset -->
-      <div class="case-study">
-        <div class="case-study-label">Case Study #1</div>
-        <h3>Work Organisation Toolset</h3>
-        <div class="case-study-grid">
-          <div class="case-study-block">
-            <h4>&#9888;&#65039; The Problem</h4>
-            <p>BMW Plant Rosslyn's production teams managed rotation planning, attendance tracking, and skills matrices using paper forms and Excel. Team leaders spent 75% of their planning time on manual processes, training mismatches went undetected, and there was zero visibility into workforce readiness.</p>
+    <section class="section" aria-label="Case studies">
+      <div class="container container--narrow">
+
+        <!-- 01 WORK ORGANISATION TOOLSET -->
+        <article id="work-organisation-toolset" class="case" aria-labelledby="cs1-title">
+          <p class="eyebrow">Case study 01 &middot; Software Engineering &middot; Cloud &middot; Manufacturing Digitalisation</p>
+          <h2 id="cs1-title">Work Organisation Toolset</h2>
+          <p class="lead">Moving manufacturing workforce planning away from manual, spreadsheet-driven processes.</p>
+
+          <dl class="case__meta">
+            <div><dt>My role</dt><dd>Developed and supported</dd></div>
+            <div><dt>Context</dt><dd>BMW Group South Africa, manufacturing workforce planning</dd></div>
+            <div><dt>Focus</dt><dd>React, AWS, requirements gathering, data validation, user validation, production support</dd></div>
+          </dl>
+
+          <h3>Business problem</h3>
+          <p>Workforce planning relied heavily on manual and spreadsheet-driven processes for attendance, rotation planning, work-package allocation, versatility and training information.</p>
+
+          <h3>Approach</h3>
+          <ol class="flow">
+            <li class="flow__step"><h4>Understand</h4><p>Work with operational users to understand the planning process</p></li>
+            <li class="flow__step"><h4>Gather</h4><p>Collect structured information on associates, headcount, work packages, Process Supporters, production lines and areas</p></li>
+            <li class="flow__step"><h4>Prepare and load</h4><p>Prepare application-compatible input, then load and update the data</p></li>
+            <li class="flow__step"><h4>Correct and validate</h4><p>Correct line, area and work-package mappings; users validate the corrections</p></li>
+            <li class="flow__step"><h4>Support</h4><p>Investigate display problems and support weekly rotation planning</p></li>
+          </ol>
+
+          <h3>My contribution</h3>
+          <ul class="list-check">
+            <li>Understanding the workforce-planning process and gathering structured operational information</li>
+            <li>Preparing application-compatible input and loading and updating operational data</li>
+            <li>Correcting production-line, production-area and work-package information</li>
+            <li>Developing application functionality</li>
+            <li>Investigating display problems</li>
+            <li>Supporting weekly rotation planning and asking users to validate corrections</li>
+            <li>Continuing user support after changes</li>
+          </ul>
+
+          <h3 id="training-workflow">Training workflow</h3>
+          <p>The workforce application also includes training-workflow functionality, intended to give transparency, record keeping and training visibility.</p>
+          <ol class="flow">
+            <li class="flow__step"><h4>Request</h4><p>Production or a Process Supporter raises a training request</p></li>
+            <li class="flow__step"><h4>Plan</h4><p>The trainer plans the training</p></li>
+            <li class="flow__step"><h4>Update</h4><p>The training status is updated</p></li>
+            <li class="flow__step"><h4>Visibility</h4><p>The Process Supporter can see the status</p></li>
+          </ol>
+          <p>My involvement covers workflow design, stakeholder alignment, understanding the operational process and application development. It is not a claim to have delivered the training itself.</p>
+
+          <h3>Outcome</h3>
+          <div class="note"><p><strong>Reduced weekly rotation-planning effort from approximately 2&ndash;3 hours to around 30 minutes.</strong></p></div>
+
+          <h3>What it demonstrates</h3>
+          <ul class="tags" aria-label="What it demonstrates">
+            <li class="tag">Software Engineering</li>
+            <li class="tag">Business Analysis</li>
+            <li class="tag">Operational Data</li>
+            <li class="tag">User Validation</li>
+            <li class="tag">Production Support</li>
+          </ul>
+        </article>
+
+        <!-- 02 BETTING ANALYTICS & BI -->
+        <article id="betting-analytics-bi" class="case" aria-labelledby="cs2-title">
+          <p class="eyebrow">Case study 02 &middot; Data Analytics &middot; Business Intelligence &middot; Data Quality</p>
+          <h2 id="cs2-title">Betting Analytics &amp; BI Case Study</h2>
+          <p class="lead">From separate raw datasets to validated KPIs, Power BI dashboards and business recommendations.</p>
+
+          <dl class="case__meta">
+            <div><dt>My role</dt><dd>Assessment project &mdash; analysis and reporting</dd></div>
+            <div><dt>Tools</dt><dd>Python, DuckDB, SQL, Power BI, GitHub</dd></div>
+            <div><dt>Data sources</dt><dd>Users, betting slips, transactions, GA4 website traffic</dd></div>
+          </dl>
+
+          <h3>Business problem</h3>
+          <p>Separate user, betting-slip, transaction and website-traffic datasets required cleaning, reconciliation and KPI validation before reliable business conclusions could be produced.</p>
+
+          <h3>Approach</h3>
+          <ol class="flow">
+            <li class="flow__step"><h4>Sources</h4><p>Users, slips, transactions, GA4 traffic</p></li>
+            <li class="flow__step"><h4>Clean and reconcile</h4><p>Reproducible Python, DuckDB and SQL workflow</p></li>
+            <li class="flow__step"><h4>Validate</h4><p>KPI validation and documented modelling</p></li>
+            <li class="flow__step"><h4>Report</h4><p>Power BI dashboards</p></li>
+            <li class="flow__step"><h4>Recommend</h4><p>Documented assumptions and recommendations</p></li>
+          </ol>
+
+          <h3>Analysis areas</h3>
+          <ul class="tags" aria-label="Analysis areas">
+            <li class="tag">Customer behaviour</li>
+            <li class="tag">Operator revenue</li>
+            <li class="tag">Retention</li>
+            <li class="tag">Product activity</li>
+            <li class="tag">Website traffic</li>
+            <li class="tag">Concentration risk</li>
+          </ul>
+
+          <h3>Method</h3>
+          <p>Operator revenue is calculated as <strong>stake minus payout</strong>, under the assessment definition.</p>
+
+          <h3>Quality findings</h3>
+          <p>Validation found several problems that would have distorted the results if left uncorrected:</p>
+          <ul class="list-check">
+            <li>Duplicate aggregate rows were identified.</li>
+            <li>A join fan-out inflated product-level results.</li>
+            <li>A KPI interpretation issue: customer-level profit and loss had initially been interpreted as operator profitability.</li>
+            <li>GA4 files were initially excluded from ingestion.</li>
+            <li>Customer demographic coverage was incomplete, which limits demographic conclusions.</li>
+          </ul>
+
+          <h3>Outcome</h3>
+          <div class="note"><p><strong>Produced validated executive dashboards, documented assumptions and business recommendations.</strong></p></div>
+
+          <h3>Limits</h3>
+          <div class="note note--limit"><p>Operator revenue is not the same as final accounting profit after all operating expenses. Product-level financials required documented modelling.</p></div>
+        </article>
+
+        <!-- 03 DS&R SCRAP ANALYTICS -->
+        <article id="ds-r-scrap-analytics" class="case" aria-labelledby="cs3-title">
+          <p class="eyebrow">Case study 03 &middot; Business Intelligence &middot; Manufacturing Analytics &middot; Operational Decision Support</p>
+          <h2 id="cs3-title">DS&amp;R Scrap Analytics</h2>
+          <p class="lead">Helping production engineers see where recorded scrap cost arises, so weekly problem-solving starts with the highest-impact cases.</p>
+
+          <dl class="case__meta">
+            <div><dt>My role</dt><dd>Supported reporting and analysis</dd></div>
+            <div><dt>Context</dt><dd>Manufacturing production engineering, weekly problem-solving reviews</dd></div>
+            <div><dt>Tools and focus</dt><dd>Power BI, data analysis, data validation, operational reporting</dd></div>
+          </dl>
+
+          <h3>Business problem</h3>
+          <p>Production defects and damaged parts can result in scrap costs. Production Engineers needed a faster way to identify high-impact scrap cases and prioritise weekly problem-solving effort.</p>
+
+          <h3>Data behind the reporting</h3>
+          <ul class="tags" aria-label="Data fields">
+            <li class="tag">Part / material</li>
+            <li class="tag">Quantity</li>
+            <li class="tag">Defect description</li>
+            <li class="tag">Date</li>
+            <li class="tag">Production area</li>
+            <li class="tag">Cost centre</li>
+            <li class="tag">Department</li>
+            <li class="tag">Recorded accountability</li>
+            <li class="tag">Status</li>
+            <li class="tag">Scrap value</li>
+            <li class="tag">Source-system fault classification</li>
+          </ul>
+
+          <h3>My contribution</h3>
+          <p>Supported Power BI reporting built on this recorded information, so engineers can:</p>
+          <ul class="list-check">
+            <li>Identify high-impact parts</li>
+            <li>Understand where recorded costs arise</li>
+            <li>Prioritise problems</li>
+            <li>Prepare weekly problem-solving reviews and mitigation actions; engineers apply methods such as 5 Why or fishbone analysis themselves</li>
+          </ul>
+
+          <div class="table-wrap">
+            <table class="table">
+              <caption>Illustration only: synthetic data, not company figures. Values are indexed to the highest item (100).</caption>
+              <thead><tr><th scope="col">Part</th><th scope="col">Recorded scrap value (index)</th><th scope="col">Department</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Part A</th><td><span class="bar" style="width: 100%;" aria-hidden="true"></span>100</td><td>Department 1</td><td>Open</td></tr>
+                <tr><th scope="row">Part B</th><td><span class="bar" style="width: 74%;" aria-hidden="true"></span>74</td><td>Department 2</td><td>In review</td></tr>
+                <tr><th scope="row">Part C</th><td><span class="bar" style="width: 48%;" aria-hidden="true"></span>48</td><td>Department 1</td><td>Open</td></tr>
+                <tr><th scope="row">Part D</th><td><span class="bar" style="width: 29%;" aria-hidden="true"></span>29</td><td>Department 3</td><td>Closed</td></tr>
+              </tbody>
+            </table>
           </div>
-          <div class="case-study-block">
-            <h4>&#128161; The Solution</h4>
-            <p>Built a complete workforce management platform with 7 live modules:</p>
-            <ul>
-              <li>Rotation planning with skills highlighting</li>
-              <li>Attendance with escalated alerts (1hr &#8594; management at 4hrs)</li>
-              <li>Headcount management</li>
-              <li>Skills matrix (Levels 1-4 with 6-week decay logic)</li>
-              <li>Training documentation</li>
-              <li>Relief management</li>
-              <li>Auto end-of-shift reports</li>
-            </ul>
-          </div>
-        </div>
-        <div class="case-study-block" style="margin-top: 1rem;">
-          <h4>&#128640; Tech Stack</h4>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
-            <span class="tech-tag">React.js</span>
-            <span class="tech-tag">AWS Lambda</span>
-            <span class="tech-tag">DynamoDB</span>
-            <span class="tech-tag">API Gateway</span>
-            <span class="tech-tag">AWS Amplify</span>
-            <span class="tech-tag">Cognito Auth</span>
-          </div>
-        </div>
-        <div class="metric-row">
-          <div class="metric-box"><div class="number">75%</div><div class="label">Planning time reduced</div></div>
-          <div class="metric-box"><div class="number">100%</div><div class="label">Training mismatches eliminated</div></div>
-          <div class="metric-box"><div class="number">0</div><div class="label">Paper forms remaining</div></div>
-          <div class="metric-box"><div class="number">95%+</div><div class="label">User adoption rate</div></div>
-        </div>
+
+          <h3>Outcome</h3>
+          <div class="note"><p><strong>Improved visibility into priority cases for weekly review and mitigation planning.</strong></p></div>
+
+          <h3>Limitation</h3>
+          <div class="note note--limit"><p>The dashboard supports prioritisation. The Production Engineer performs the root-cause analysis; the report does not run 5 Why or fishbone analysis and does not independently prove fault. Recorded fault attribution comes from the source information.</p></div>
+        </article>
       </div>
+    </section>
 
-      <!-- Case Study 2: Rework Tracking -->
-      <div class="case-study">
-        <div class="case-study-label">Case Study #2</div>
-        <h3>Rework Tracking System</h3>
-        <div class="case-study-grid">
-          <div class="case-study-block">
-            <h4>&#9888;&#65039; The Problem</h4>
-            <p>When vehicles entered rework bays, technicians had to manually look up defects in quality defect management system, cross-reference with their work area, and manually log time spent. This wasted time, caused errors, and made it impossible to measure rework efficiency.</p>
-          </div>
-          <div class="case-study-block">
-            <h4>&#128161; The Solution</h4>
-            <p>Integrated vehicle positioning system (geofencing) (vehicle location) with quality defect management system (defect data) into a React app that:</p>
-            <ul>
-              <li>Auto-detects vehicle entry/exit from rework bay</li>
-              <li>Pulls defects by VIN automatically</li>
-              <li>Filters defects by work area</li>
-              <li>Records session duration for each rework</li>
-            </ul>
-          </div>
-        </div>
-        <div class="case-study-block" style="margin-top: 1rem;">
-          <h4>&#128640; Tech Stack</h4>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
-            <span class="tech-tag">React.js</span>
-            <span class="tech-tag">vehicle positioning system Geofencing</span>
-            <span class="tech-tag">quality defect management system Defect API</span>
-            <span class="tech-tag">AWS Lambda</span>
-            <span class="tech-tag">DynamoDB</span>
-          </div>
-        </div>
-        <div class="metric-row">
-          <div class="metric-box"><div class="number">20%</div><div class="label">Rework time reduced</div></div>
-          <div class="metric-box"><div class="number">100%</div><div class="label">Manual lookup eliminated</div></div>
-        </div>
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container container--narrow">
+        <h2 id="cta-title">Want to discuss any of this?</h2>
+        <p class="lead">I am happy to talk through the approach and the trade-offs behind any of these projects.</p>
+        <p class="section-cta"><a class="btn" href="index.html#contact">Get in touch</a> <a class="btn btn--secondary" href="projects.html">See all projects</a></p>
       </div>
-
-      <!-- Case Study 3: AWS Hackathon -->
-      <div class="case-study">
-        <div class="case-study-label">Case Study #3</div>
-        <h3>AWS Serverless Data Pipeline (Hackathon)</h3>
-        <div class="case-study-grid">
-          <div class="case-study-block">
-            <h4>&#9888;&#65039; The Challenge</h4>
-            <p>Build a complete end-to-end serverless data pipeline during BMW's AWS Hackathon - from raw data ingestion to an embedded analytics dashboard with authentication.</p>
-          </div>
-          <div class="case-study-block">
-            <h4>&#128161; The Solution</h4>
-            <p>Designed and deployed a full pipeline:</p>
-            <ul>
-              <li>S3 bucket for raw data landing</li>
-              <li>Lambda ETL for transformation</li>
-              <li>Glue crawlers for schema discovery</li>
-              <li>Athena for serverless querying</li>
-              <li>QuickSight dashboards</li>
-              <li>Cognito authentication</li>
-              <li>React embed for end users</li>
-            </ul>
-          </div>
-        </div>
-        <div class="case-study-block" style="margin-top: 1rem;">
-          <h4>&#128640; Tech Stack</h4>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
-            <span class="tech-tag">S3</span>
-            <span class="tech-tag">Lambda</span>
-            <span class="tech-tag">Glue</span>
-            <span class="tech-tag">Athena</span>
-            <span class="tech-tag">QuickSight</span>
-            <span class="tech-tag">Cognito</span>
-            <span class="tech-tag">React</span>
-          </div>
-        </div>
-        <div class="metric-row">
-          <div class="metric-box"><div class="number">&#127942;</div><div class="label">Certificate Awarded</div></div>
-          <div class="metric-box"><div class="number">100%</div><div class="label">Serverless architecture</div></div>
-        </div>
-      </div>
-
-    </div>
+    </section>
   </main>
 
-  <footer>
-    <div class="container">
-      <div class="footer-content">
-        <p>&copy; 2026 Lungani Zungu. All rights reserved.</p>
-        <div class="social-links">
-          <a href="mailto:lunganizungu2018@gmail.com" class="social-btn" title="Email">&#128231;</a>
-          <a href="https://www.linkedin.com/in/lungani-zungu/" target="_blank" class="social-btn" title="LinkedIn">&#128188;</a>
-          <a href="https://github.com/2190lunga" target="_blank" class="social-btn" title="GitHub">&#128025;</a>
-        </div>
-      </div>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>&copy; 2026 Lungani Zungu &middot; Software Engineer &amp; Data Professional</p>
+      <ul class="site-footer__links">
+        <li><a href="index.html">Portfolio</a></li>
+        <li><a href="projects.html">All projects</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="https://www.linkedin.com/in/lungani-zungu/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/2190lunga" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
     </div>
   </footer>
 
   <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>
-

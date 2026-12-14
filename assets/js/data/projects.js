@@ -1,197 +1,214 @@
 /**
  * data/projects.js
- * ─────────────────────────────────────────────────────────
- * Purpose : Single source of truth for all project data.
- *           Updating a project means editing one object
- *           here — the DOM is rebuilt automatically.
+ * Single source of truth for project cards on index.html and projects.html.
  *
- * Author  : Lungani Zungu
- * ─────────────────────────────────────────────────────────
+ * Ownership wording is deliberate: "Developed" only where direct personal development is established,
+ * "Contributed to" for shared implementations, "Supported" for operational support, BI/reporting,
+ * migrations, deployment and security remediation.
+ * Public content is sanitised: no internal system names, screenshots or company data.
+ *
+ * @typedef {Object} Featured
+ * @property {string}   id           kebab-case id; also the case-study anchor
+ * @property {true}     featured
+ * @property {string}   number       display number
+ * @property {string}   domain
+ * @property {string}   title
+ * @property {string}   role
+ * @property {string}   problem
+ * @property {string}   contribution
+ * @property {string}   [findings]   quality findings (optional)
+ * @property {string}   outcome
+ * @property {string}   [limitation] stated limit of the work (optional)
+ * @property {string[]} tags         4-6 capabilities
+ * @property {string[]} lens         software | data | bi | cloud | ds
+ *
+ * @typedef {Object} Additional
+ * @property {string}   id
+ * @property {false}    featured
+ * @property {boolean}  home         shown in the homepage "Additional work" grid
+ * @property {string}   domain
+ * @property {string}   title
+ * @property {string}   [role]
+ * @property {string}   summary
+ * @property {string[]} tags         shown on projects.html only
+ * @property {string[]} lens
  */
 
-/**
- * @typedef {Object} Project
- * @property {string}   id          - Unique kebab-case identifier
- * @property {string}   icon        - Emoji icon (displayed in banner)
- * @property {string}   visualClass - CSS class for banner colour theme
- * @property {number[]} bars        - Bar chart heights as percentages (8 values)
- * @property {string}   title       - Project display name
- * @property {string}   status      - 'live' | 'in-development'
- * @property {string}   problem     - One-paragraph problem statement
- * @property {string}   solution    - One-paragraph solution description
- * @property {string}   result      - Quantified impact metric
- * @property {string}   resultExtra - Supporting detail after the bullet
- * @property {string[]} tech        - Ordered list of technologies used
- * @property {Object[]} links       - Array of { label, href, icon } objects
- */
-
-/** @type {Project[]} */
+/** @type {(Featured|Additional)[]} */
 export const PROJECTS = [
   {
-    id: 'workforce-management',
-    icon: '👥',
-    visualClass: 'pv-workforce',
-    bars: [40, 70, 55, 90, 65, 80, 50, 75],
-    title: 'Workforce Management Platform',
-    status: 'live',
-    problem:
-      'Team leaders spent hours manually planning worker rotations on paper, with no system to track skill levels, training expiry, or ergonomic exposure limits. Mismatches caused compliance risks and production delays.',
-    solution:
-      '7-module system: rotation planning, attendance with automated escalation alerts, skills matrix with decay logic, training management & automated shift reports. Used daily by hundreds of plant-floor workers.',
-    result: '⚡ 75% reduction in rotation planning time',
-    resultExtra: '· 95%+ user adoption rate',
-    tech: ['React', 'Node.js 20', 'AWS Lambda', 'DynamoDB', 'Cognito', 'EventBridge', 'S3 + CloudFront'],
-    links: [
-      { label: '🔒 Internal System', href: null },
-      { label: '📄 Read Case Study →', href: 'case-studies.html' },
-    ],
+    id: 'work-organisation-toolset',
+    featured: true,
+    number: '01',
+    domain: 'Software Engineering · Cloud · Manufacturing Digitalisation',
+    title: 'Work Organisation Toolset',
+    role: 'Developed and supported',
+    problem: 'Workforce planning relied heavily on manual and spreadsheet-driven processes for attendance, rotation planning, work-package allocation, versatility and training information.',
+    contribution: 'Worked with operational users to understand planning processes, structure and load operational data, develop application functionality, correct line, area and work-package mappings, investigate display problems, validate corrections with users and support weekly rotation planning.',
+    outcome: 'Reduced weekly rotation-planning effort from approximately 2–3 hours to around 30 minutes.',
+    tags: ['React', 'AWS', 'Requirements Gathering', 'Data Validation', 'User Validation', 'Production Support'],
+    lens: ['software', 'cloud'],
   },
   {
-    id: 'job-card-system',
-    icon: '🔧',
-    visualClass: 'pv-jobcard',
-    bars: [60, 45, 80, 35, 90, 55, 70, 40],
-    title: 'Workshop Job Card System',
-    status: 'live',
-    problem:
-      'Workshop technicians tracked all maintenance jobs on paper job cards — prone to loss, illegibility, and zero real-time visibility for supervisors.',
-    solution:
-      'End-to-end digital job card system: technicians create, track, and close jobs digitally with file uploads and automated alerts. Built with AWS SAM and a relational PostgreSQL database.',
-    result: '⚡ Zero paper job cards',
-    resultExtra: '· Full audit trail on every job',
-    tech: ['Node.js 20', 'AWS Lambda', 'PostgreSQL (RDS)', 'API Gateway', 'S3', 'SNS', 'AWS SAM'],
-    links: [
-      { label: '🔒 Internal System', href: null },
-    ],
+    id: 'betting-analytics-bi',
+    featured: true,
+    number: '02',
+    domain: 'Data Analytics · Business Intelligence · Data Quality',
+    title: 'Betting Analytics & BI Case Study',
+    role: 'Assessment project — analysis and reporting',
+    problem: 'Separate user, betting-slip, transaction and website-traffic datasets required cleaning, reconciliation and KPI validation before reliable business conclusions could be produced.',
+    contribution: 'Built a reproducible Python, DuckDB and SQL workflow, validated KPIs, developed Power BI dashboards and analysed customer behaviour, operator revenue, retention, product activity, website traffic and concentration risk.',
+    findings: 'Identified duplicate aggregate rows, a join fan-out affecting product results, a KPI interpretation issue, an initial GA4 ingestion gap and limited demographic coverage.',
+    outcome: 'Produced validated executive dashboards, documented assumptions and business recommendations.',
+    tags: ['Python', 'SQL', 'DuckDB', 'Power BI', 'KPI Validation', 'Data Quality'],
+    lens: ['data', 'bi'],
   },
   {
-    id: 'rework-tracking',
-    icon: '📈',
-    visualClass: 'pv-rework',
-    bars: [90, 60, 75, 50, 85, 40, 65, 55],
-    title: 'Rework Tracking System',
-    status: 'live',
-    problem:
-      'When vehicles entered rework bays, technicians manually looked up defects by VIN, filtered by work area, and logged time by hand — a slow, error-prone process with no quality feedback loop.',
-    solution:
-      'Integrated geofencing with the quality defect management system to automatically detect vehicles entering rework bays, pull defects by VIN, filter by work area, and log session durations.',
-    result: '⚡ 20% reduction in rework rate',
-    resultExtra: '· Zero manual lookups',
-    tech: ['React', 'Geofencing API', 'AWS Lambda', 'DynamoDB'],
-    links: [
-      { label: '🔒 Internal System', href: null },
-      { label: '📄 Read Case Study →', href: 'case-studies.html' },
-    ],
+    id: 'ds-r-scrap-analytics',
+    featured: true,
+    number: '03',
+    domain: 'Business Intelligence · Manufacturing Analytics · Operational Decision Support',
+    title: 'DS&R Scrap Analytics',
+    role: 'Supported reporting and analysis',
+    problem: 'Production Engineers needed a faster way to identify high-impact scrap cases and prioritise weekly problem-solving effort.',
+    contribution: 'Supported Power BI reporting for Production Engineers using recorded part, quantity, defect, production area, cost centre, status, accountability and scrap-value information.',
+    outcome: 'Improved visibility into priority cases for weekly review and mitigation planning.',
+    limitation: 'The dashboard supports prioritisation. The Production Engineer performs the root-cause analysis; the report does not run 5 Why or fishbone analysis and does not independently prove fault.',
+    tags: ['Power BI', 'Data Analysis', 'Data Validation', 'Operational Reporting', 'Root-Cause Support'],
+    lens: ['data', 'bi'],
+  },
+
+  // Homepage "Additional work" (six), in display order
+  {
+    id: 'incident-management-tool',
+    featured: false,
+    home: true,
+    domain: 'Software Engineering',
+    title: 'Incident Management Tool',
+    role: 'Contributed to',
+    summary: 'Application for recording and managing operational incidents in a manufacturing environment.',
+    tags: ['Application development'],
+    lens: ['software'],
   },
   {
-    id: 'headcount-dashboard',
-    icon: '📊',
-    visualClass: 'pv-headcount',
-    bars: [50, 80, 65, 95, 45, 70, 55, 85],
-    title: 'Headcount Management Dashboard',
-    status: 'live',
-    problem:
-      'Monthly headcount reporting for Resource & Technology Steering relied on manual Excel files emailed between stakeholders — delays, version conflicts, and no single source of truth.',
-    solution:
-      'Cloud-based headcount pipeline with automated monthly upload, processing, and a serverless HTTP API backend delivering data to a CloudFront-hosted dashboard secured by Cognito.',
-    result: '⚡ Manual Excel reporting eliminated',
-    resultExtra: '· Real-time leadership visibility',
-    tech: ['Node.js', 'AWS Lambda', 'API Gateway', 'S3 + CloudFront', 'Cognito'],
-    links: [
-      { label: '🔒 Internal System', href: null },
-    ],
+    id: 'workshop-job-card-digitalisation',
+    featured: false,
+    home: true,
+    domain: 'Software Engineering · Cloud · Manufacturing Digitalisation',
+    title: 'Workshop Job Card Digitalisation',
+    role: 'Contributed to',
+    summary: 'Digitalising a manual job-card process (forms, approval, engineering work, submission and follow-up) for workflow standardisation, visibility, traceability, notifications and cost-allocation reporting.',
+    tags: ['Vite', 'React', 'Node.js', 'AWS S3', 'AWS RDS', 'AWS Lambda'],
+    lens: ['software', 'cloud'],
   },
   {
-    id: 'takt-monitoring',
-    icon: '⏱',
-    visualClass: 'pv-takt',
-    bars: [70, 90, 55, 40, 85, 60, 75, 50],
-    title: 'Production Takt Monitoring Dashboard',
-    status: 'live',
-    problem:
-      'Line managers had no real-time visibility into takt stability. Production rhythm deviations were only discovered at shift-end debriefs — too late to intervene.',
-    solution:
-      'Real-time dashboard that flags takt instability instantly, giving line managers live visibility into production rhythm adherence with configurable threshold alerts.',
-    result: '⚡ Live production monitoring',
-    resultExtra: '· Instant deviation alerts',
-    tech: ['React', 'S3 + CloudFront', 'AWS Amplify'],
-    links: [
-      { label: '🔒 Internal System', href: null },
-    ],
+    id: 'time-study-applications',
+    featured: false,
+    home: true,
+    domain: 'Software Engineering',
+    title: 'Time Study Applications',
+    role: 'Contributed to',
+    summary: 'Application functionality supporting time-study work in manufacturing.',
+    tags: ['Application development'],
+    lens: ['software'],
   },
   {
-    id: 'attendance-tracker',
-    icon: '✅',
-    visualClass: 'pv-attendance',
-    bars: [45, 75, 60, 90, 35, 80, 55, 70],
-    title: 'Attendance Tracker',
-    status: 'live',
-    problem:
-      'Shop-floor attendance tools were either too heavy to load on limited-connectivity devices or required installation. Workers needed a lightweight, zero-friction option on any browser.',
-    solution:
-      'Lightweight browser-based check-in/check-out tool with Excel export via SheetJS. Zero framework dependencies — intentionally lean for fast load on any device with any connectivity.',
-    result: '⚡ Zero-install, runs on any device',
-    resultExtra: '· Instant Excel export',
-    tech: ['HTML5', 'CSS3', 'Vanilla JavaScript', 'SheetJS', 'S3 + CloudFront'],
-    links: [
-      { label: '🔒 Internal System', href: null },
-    ],
+    id: 'qlik-to-quicksight-migration',
+    featured: false,
+    home: true,
+    domain: 'Business Intelligence · Cloud & Data Engineering',
+    title: 'Qlik Sense → Amazon QuickSight Migration',
+    role: 'Supported',
+    summary: 'Supported moving reporting from Qlik Sense towards AWS-based analytics, using Python ETL, Oracle, SQL, Excel and QVD sources, S3, Glue, Athena and QuickSight, with data preparation, modelling and testing.',
+    tags: ['Python ETL', 'Oracle', 'QVD', 'Amazon S3', 'AWS Glue', 'Athena', 'QuickSight', 'Data modelling'],
+    lens: ['bi', 'cloud', 'data'],
   },
   {
-    id: 'ml-rotation-engine',
-    icon: '🧠',
-    visualClass: 'pv-ml',
-    bars: [55, 85, 40, 70, 95, 50, 65, 80],
-    title: 'ML Rotation Suggestion Engine',
-    status: 'in-development',
-    problem:
-      'The workforce platform could plan rotations, but the "best" rotation was still a human judgment call — balancing skill levels, ergonomic exposure limits, and fairness across the workforce.',
-    solution:
-      'ML engine suggesting optimal worker rotations using skill decay logic (6-week window), ergonomic safety rules (max exposure days per station), and fairness scoring. Integrates with the workforce platform.',
-    result: '🔬 Currently in development',
-    resultExtra: '· Targeting Q3 2026 integration',
-    resultStyle: 'border-color:#a855f7;background:rgba(168,85,247,0.07);color:#a855f7;',
-    tech: ['Python', 'scikit-learn', 'AWS Lambda'],
-    links: [
-      { label: '🐙 GitHub Profile →', href: 'https://github.com/2190lunga', external: true },
-    ],
+    id: 'aws-analytics-solutions',
+    featured: false,
+    home: true,
+    domain: 'Cloud & Data Engineering',
+    title: 'AWS Analytics Solutions',
+    role: 'Supported',
+    summary: 'Cloud analytics on AWS for operational reporting, using Amazon S3, AWS Glue, Athena and QuickSight with data preparation and modelling.',
+    tags: ['Amazon S3', 'AWS Glue', 'Athena', 'QuickSight'],
+    lens: ['cloud', 'data', 'bi'],
   },
   {
-    id: 'powerbi-suite',
-    icon: '📉',
-    visualClass: 'pv-powerbi',
-    bars: [80, 50, 95, 65, 40, 85, 70, 55],
-    title: 'Power BI Dashboard Suite',
-    status: 'live',
-    problem:
-      'Leadership reporting relied on manually updated Excel files with inconsistent formats — data was always days old, and extracting actionable insights required analyst hours every month.',
-    solution:
-      '4 production Power BI dashboards: headcount waterfall (month-on-month variance), line balancing (station loadings & KPIs), defect tracking, and scrap cost analysis. Used daily by section managers and plant leadership.',
-    result: '⚡ Used by leadership daily',
-    resultExtra: '· Replaced all manual Excel reports',
-    tech: ['Power BI', 'DAX', 'Excel', 'ETL'],
-    links: [
-      { label: '🔒 Internal System', href: null },
-    ],
+    id: 'loan-eligibility-classification',
+    featured: false,
+    home: true,
+    domain: 'Data Science',
+    title: 'Loan Eligibility Classification',
+    summary: 'Classification modelling to predict loan eligibility, with model evaluation.',
+    tags: ['Classification', 'Model evaluation'],
+    lens: ['ds', 'data'],
+  },
+
+  // projects.html only
+  {
+    id: 'manufacturing-bi-reporting',
+    featured: false,
+    home: false,
+    domain: 'Business Intelligence · Manufacturing Analytics',
+    title: 'Manufacturing BI and Operational Reporting',
+    role: 'Developed and supported',
+    summary: 'Power BI reporting for scrap analysis, headcount planning, line balancing, workforce allocation, production targets and operational KPIs, with data cleansing, validation and transformation and investigation of reporting issues.',
+    tags: ['Power BI', 'Data cleansing', 'Data validation', 'KPI reporting', 'Operational analysis'],
+    lens: ['bi', 'data'],
   },
   {
-    id: 'serverless-pipeline',
-    icon: '🏆',
-    visualClass: 'pv-pipeline',
-    bars: [65, 90, 50, 75, 40, 85, 60, 95],
-    title: 'AWS Serverless Data Pipeline',
-    status: 'live',
-    badge: 'Hackathon',
-    problem:
-      'Internal AWS Hackathon challenge: design and build a fully serverless, end-to-end data pipeline from raw data ingestion to interactive dashboard — in a single day.',
-    solution:
-      'S3 data landing → Lambda ETL → Glue schema discovery → Athena querying → QuickSight dashboards → Cognito auth → React embed. Fully serverless, zero idle cost architecture.',
-    result: '🏆 Certificate awarded',
-    resultExtra: '· 100% serverless · Zero idle cost',
-    tech: ['S3', 'Lambda', 'Glue', 'Athena', 'QuickSight', 'Cognito', 'React'],
-    links: [
-      { label: '📄 Read Case Study →', href: 'case-studies.html' },
-      { label: '🐙 GitHub →', href: 'https://github.com/2190lunga', external: true },
-    ],
+    id: 'headcount-applications',
+    featured: false,
+    home: false,
+    domain: 'Software Engineering · Business Intelligence',
+    title: 'Headcount Applications',
+    role: 'Contributed to',
+    summary: 'Applications and reporting supporting headcount planning and workforce allocation.',
+    tags: ['Application development', 'Reporting'],
+    lens: ['software', 'bi'],
+  },
+  {
+    id: 'takt-stability',
+    featured: false,
+    home: false,
+    domain: 'Manufacturing Analytics · Operational Planning',
+    title: 'Takt Stability and Line Balancing',
+    role: 'Contributed to',
+    summary: 'Operational analysis and planning support for takt stability, engine-type takt work, gap analysis and line balancing.',
+    tags: ['Takt stability', 'Line balancing', 'Operational planning'],
+    lens: ['bi', 'data'],
+  },
+  {
+    id: 'traceability-serial-number-verification',
+    featured: false,
+    home: false,
+    domain: 'Production Quality · Manufacturing Digitalisation',
+    title: 'Traceability and Serial-Number Verification',
+    role: 'Contributed to',
+    summary: 'Part scanning and serial-number verification for manufacturing traceability, including vehicle blocking, audit trails and containment support, through application and business-process discussions, requirements clarification and solution presentation.',
+    tags: ['Part scanning', 'Serial-number verification', 'Audit trails', 'Requirements clarification'],
+    lens: ['software'],
+  },
+  {
+    id: 'cloud-operations-security-remediation',
+    featured: false,
+    home: false,
+    domain: 'Cloud Operations · Application Support',
+    title: 'Cloud Application Operations and Security Remediation',
+    role: 'Supported',
+    summary: 'Application-level cloud operations and security remediation: reviewing vulnerability findings, removing unused APIs, protecting exposed resources, checking dependencies before removing storage and verifying after scans.',
+    tags: ['AWS', 'Production support', 'Dependency analysis', 'Security remediation'],
+    lens: ['cloud'],
+  },
+  {
+    id: 'payment-holiday-logistic-regression',
+    featured: false,
+    home: false,
+    domain: 'Data Science',
+    title: 'Payment Holiday Logistic Regression',
+    summary: 'Logistic regression analysis related to payment holidays, using statistical modelling and model evaluation.',
+    tags: ['Logistic regression', 'Statistical modelling'],
+    lens: ['ds', 'data'],
   },
 ];

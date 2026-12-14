@@ -1,63 +1,52 @@
 /**
- * app.js  -  Application Entry Point
- * Purpose : Boots the application by importing and calling
- *           initialisation functions from feature modules.
- *           This file deliberately contains NO logic --
- *           every concern lives in its own module.
+ * app.js  -  Application entry point
+ * Boots feature modules. The site runs without behavioural tracking.
  *
- * Module map:
- *   nav.js                -> navigation active state + mobile menu
- *   analytics.js          -> local session tracking + remote events
- *   contact.js            -> contact form submission
- *   projects-renderer.js  -> data-driven project cards
- *   testimonials-renderer.js -> data-driven testimonial cards
- *
- * Author  : Lungani Zungu
+ *   nav.js                -> mobile menu, scroll progress, scroll-spy, current-page marker
+ *   lens.js               -> "What would you like to explore?" emphasis control
+ *   projects-renderer.js  -> data-driven project cards (data/projects.js)
+ *   solutions.js          -> Solution Explorer tabs (data/solutions.js)
+ *   contact.js            -> contact form (Google Apps Script backend)
+ *   site-config.js        -> CV switch
  */
 
-import { setActiveNav, initMobileMenu, getCurrentPageName } from './modules/nav.js';
-import { Analytics }                                         from './modules/analytics.js';
-import { initContactForm }                                   from './modules/contact.js';
-import { renderProjects }                                    from './modules/projects-renderer.js';
-import { renderTestimonials }                                from './modules/testimonials-renderer.js';
+import { SITE } from './site-config.js';
+import { initMobileMenu, initScrollProgress, initScrollSpy, markCurrentPage, enableSmoothScroll } from './modules/nav.js';
+import { initLens } from './modules/lens.js';
+import { renderProjects } from './modules/projects-renderer.js';
+import { initSolutionExplorer } from './modules/solutions.js';
+import { initContactForm } from './modules/contact.js';
 
-function initCvDownload(analytics) {
-  const CV_PATH = 'assets/files/Lungani_Zungu_CV.pdf';
-  const attemptDownload = (event) => {
-    if (event) event.preventDefault();
-    analytics.trackAction('cv_download');
-    fetch(CV_PATH, { method: 'HEAD' })
-      .then((res) => {
-        const a = Object.assign(document.createElement('a'), { href: CV_PATH, download: 'Lungani_Zungu_CV.pdf' });
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      })
-      .catch(() => {
-        const a = Object.assign(document.createElement('a'), { href: CV_PATH, download: 'Lungani_Zungu_CV.pdf' });
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      });
-  };
-  document.getElementById('downloadCV')?.addEventListener('click', attemptDownload);
-  document.getElementById('downloadCVBtn')?.addEventListener('click', attemptDownload);
+// One-time cleanup of keys written by the retired analytics module; remove in a later release.
+function clearLegacyTrackingData() {
+  try {
+    localStorage.removeItem('portfolio_analytics');
+    sessionStorage.removeItem('portfolio_session');
+  } catch {
+    // Storage can be unavailable (private mode, blocked); nothing to clean in that case.
+  }
 }
 
-function initProjectTracking(analytics) {
-  document.querySelectorAll('[data-project]').forEach((card) => {
-    card.addEventListener('click', () =>
-      analytics.trackAction('project_click', card.dataset.project)
-    );
+// The markup downloads the PDF; if the CV is switched off, the same buttons become an email request.
+function initCvLinks() {
+  if (SITE.cvPublished) return;
+  document.querySelectorAll('[data-cv-link]').forEach((link) => {
+    link.href = 'mailto:lunganizungu2018@gmail.com?subject=CV%20request';
+    link.textContent = 'Request my CV';
+    link.removeAttribute('download');
   });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  setActiveNav();
+  clearLegacyTrackingData();
   initMobileMenu();
+  initScrollProgress();
+  markCurrentPage();
   renderProjects();
-  renderTestimonials();
-  const analytics = new Analytics();
-  analytics.trackPageView(getCurrentPageName());
-  analytics.updateDashboard();
-  analytics.loadGlobalStats();
-  initCvDownload(analytics);
-  initProjectTracking(analytics);
-  initContactForm(analytics);
+  initSolutionExplorer();
+  initLens();
+  initScrollSpy();
+  enableSmoothScroll();
+  initContactForm();
+  initCvLinks();
 });

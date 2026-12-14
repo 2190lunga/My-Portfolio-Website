@@ -3,146 +3,682 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lungani Zungu | Software Engineer | AWS & Full-Stack</title>
-  <meta name="description" content="Lungani Zungu - Software Engineer with 3+ years building production cloud applications. 9 live systems deployed. AWS Serverless, Node.js, React, Python, Power BI." />
+  <title>Lungani Zungu | Software Engineer &amp; Data Professional</title>
+  <meta name="description" content="Lungani Zungu is a Software Engineer and Data Professional in Pretoria, South Africa, combining software engineering, data analytics, business intelligence and AWS cloud solutions to solve real business problems." />
   <meta name="author" content="Lungani Zungu" />
-  <meta property="og:title" content="Lungani Zungu | Software Engineer | AWS & Full-Stack" />
-  <meta property="og:description" content="Lungani Zungu - Software Engineer with 3+ years building production cloud applications. 9 live systems deployed. AWS Serverless, Node.js, React, Python, Power BI." />
-  <meta property="og:image" content="https://2190lunga.github.io/My-Portfolio-Website/assets/images/profile.jpg" />
-  <meta property="og:url" content="https://2190lunga.github.io/My-Portfolio-Website/" />
+  <link rel="canonical" href="https://2190lunga.github.io/My-Portfolio-Website/" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Lungani Zungu" />
+  <meta property="og:title" content="Lungani Zungu | Software Engineer &amp; Data Professional" />
+  <meta property="og:description" content="I build software and data solutions that turn business problems into better decisions." />
+  <meta property="og:url" content="https://2190lunga.github.io/My-Portfolio-Website/" />
+  <meta property="og:image" content="https://2190lunga.github.io/My-Portfolio-Website/assets/images/profile.jpg" />
+  <meta property="og:image:alt" content="Portrait of Lungani Zungu" />
+  <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500..700&family=Geist+Mono:wght@400..500&family=Inter:wght@400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Lungani Zungu",
+    "jobTitle": "Software Engineer & Data Professional",
+    "url": "https://2190lunga.github.io/My-Portfolio-Website/",
+    "worksFor": { "@type": "Organization", "name": "BMW Group South Africa" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of KwaZulu-Natal" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Pretoria", "addressCountry": "ZA" },
+    "knowsAbout": ["Software engineering", "Data analytics", "Business intelligence", "AWS cloud", "Data science"],
+    "sameAs": ["https://www.linkedin.com/in/lungani-zungu/", "https://github.com/2190lunga"]
+  }
+  </script>
 </head>
 <body>
-  <div class="cyber-bg"></div>
-  <div class="scan-line"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav>
-    <div class="nav-container">
-      <div class="logo">
-        <img src="assets/images/profile.jpg" alt="Lungani Zungu" class="nav-profile-img"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-        <div class="nav-profile-fallback" style="display:none;">LZ</div>
-      </div>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="index.html" class="active" data-page="home">Home</a></li>
-        <li><a href="about.html"  data-page="about">About</a></li>
-        <li><a href="projects.html"  data-page="projects">Projects</a></li>
-        <li><a href="case-studies.html"  data-page="case-studies">Case Studies</a></li>
-        <li><a href="blog.html"  data-page="blog">Blog</a></li>
-        <li><a href="contact.html"  data-page="contact">Contact</a></li>
-        <li><a href="analytics.html" data-page="analytics">Analytics</a></li>
-      </ul>
-      <button class="mobile-menu-btn" id="mobileMenuBtn">&#9776;</button>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#home">
+        <span class="brand__mark" aria-hidden="true">LZ</span>
+        <span class="brand__name">Lungani Zungu</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#home" data-nav="home">Home</a></li>
+          <li><a class="site-nav__link" href="#about" data-nav="about">About</a></li>
+          <li><a class="site-nav__link" href="#experience" data-nav="experience">Experience</a></li>
+          <li><a class="site-nav__link" href="#projects" data-nav="projects">Projects</a></li>
+          <li><a class="site-nav__link" href="#skills" data-nav="skills">Skills</a></li>
+          <li><a class="site-nav__link" href="#education" data-nav="education">Education</a></li>
+          <li><a class="site-nav__link" href="#contact" data-nav="contact">Contact</a></li>
+        </ul>
+      </nav>
     </div>
-  </nav>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
 
-  <main class="page">
-    <div class="container">
-      <section class="hero">
-        <div class="hero-profile">
-          <img src="assets/images/profile.jpg" alt="Lungani Zungu" class="hero-profile-img"
-            onerror="this.style.display='none';" />
+  <main id="main" tabindex="-1">
+
+    <!-- 1. HERO -->
+    <section id="home" class="section hero" data-nav="home" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__grid">
+          <div>
+            <p class="eyebrow">Pretoria, South Africa</p>
+            <h1 id="hero-title" class="hero__name">Lungani Zungu</h1>
+            <p class="hero__role">Software Engineer &amp; Data Professional</p>
+            <p class="hero__headline">I build software and data solutions that turn business problems into better decisions.</p>
+            <p class="hero__copy">
+              My experience spans enterprise application development, analytics, business intelligence and AWS cloud solutions.
+              At BMW Group South Africa, I build and support software and reporting solutions for manufacturing operations.
+              Previously, at MTN South Africa, I worked in data science and financial analytics using SQL, Python, SAS and Power BI.
+            </p>
+            <div class="hero__actions">
+              <a class="btn" href="#projects">View My Work</a>
+              <a class="btn btn--secondary" href="#experience">Explore My Experience</a>
+              <a class="btn btn--tertiary" data-cv-link href="assets/files/Lungani_Zungu_CV.pdf" download>Download CV</a>
+            </div>
+            <ul class="hero__scan" aria-label="Core skills">
+              <li>React · TypeScript · Node.js · Python · SQL · R · SAS · Power BI</li>
+              <li>AWS · Lambda · API Gateway · S3 · Glue · Athena · DynamoDB · ECS/Fargate</li>
+              <li>Data quality · KPI validation · Classification · Production support</li>
+            </ul>
+            <p class="hero__work">Selected work:
+              <a href="#project-work-organisation-toolset">Work Organisation Toolset</a>,
+              <a href="#project-betting-analytics-bi">Betting Analytics &amp; BI</a>,
+              <a href="#project-ds-r-scrap-analytics">DS&amp;R Scrap Analytics</a>
+            </p>
+          </div>
+          <div class="hero__portrait">
+            <img src="assets/images/profile.jpg" alt="Portrait of Lungani Zungu" width="400" height="400" fetchpriority="high" decoding="async" />
+          </div>
         </div>
-        <p class="hero-tagline">&#128075; Software Engineer &nbsp;·&nbsp; AWS &nbsp;·&nbsp; React &nbsp;·&nbsp; Python</p>
-        <h1>LUNGANI ZUNGU</h1>
-        <p class="hero-value">I Build Systems That Actually Get Used.</p>
-        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.6rem;margin:0.5rem 0 1.5rem;">
-          <span style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:#10b981;padding:0.3rem 0.9rem;border-radius:20px;font-size:0.82rem;font-weight:600;">&#128994; Open to Permanent Roles</span>
-          <span style="background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.3);color:#a855f7;padding:0.3rem 0.9rem;border-radius:20px;font-size:0.82rem;font-weight:600;">&#127959; BMW Group SA</span>
+
+        <dl class="anchors">
+          <div>
+            <dt>BMW Group South Africa</dt>
+            <dd>Current Software Engineering experience</dd>
+          </div>
+          <div>
+            <dt>MTN South Africa</dt>
+            <dd>Data Science &amp; Analytics experience</dd>
+          </div>
+          <div>
+            <dt>BSc</dt>
+            <dd>Computer Science &amp; Statistics &mdash; 78%</dd>
+          </div>
+          <div>
+            <dt>PGDip Data Science</dt>
+            <dd>In progress</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 2. ROLE LENS -->
+    <section id="explore" class="section lens-band" data-nav="home" aria-labelledby="explore-title">
+      <div class="container">
+        <div class="lens-bar">
+          <h2 id="explore-title" class="lens-bar__title">What would you like to explore?</h2>
+          <div class="lens" role="group" aria-label="Focus area" data-lens-controls>
+            <button class="lens__btn" type="button" data-lens="all" aria-pressed="true">All</button>
+            <button class="lens__btn" type="button" data-lens="software" aria-pressed="false">Software Engineering</button>
+            <button class="lens__btn" type="button" data-lens="data" aria-pressed="false">Data &amp; Analytics</button>
+            <button class="lens__btn" type="button" data-lens="bi" aria-pressed="false">Business Intelligence</button>
+            <button class="lens__btn" type="button" data-lens="cloud" aria-pressed="false">Cloud &amp; AWS</button>
+            <button class="lens__btn" type="button" data-lens="ds" aria-pressed="false">Data Science</button>
+          </div>
         </div>
-        <p style="max-width: 640px; margin: 0 auto 2.5rem; color: var(--text-secondary); font-size: 1.05rem; line-height: 1.9;">
-          I design and ship <strong style="color:#fff;">production-grade cloud applications</strong> that solve real operational problems —
-          not demos, not prototypes. At <strong style="color:#fff;">BMW Group South Africa</strong> I have delivered
-          <strong style="color:#a855f7;">9 live systems</strong> used daily by hundreds of plant-floor workers,
-          from workforce management platforms to real-time quality tracking tools.
+        <p id="lens-state" class="lens__state" hidden>
+          <span id="lens-label" aria-hidden="true"></span>
+          <a class="lens__jump" href="#projects">See highlighted work &darr;</a>
         </p>
-        <div class="cta-group">
-          <a href="projects.html" class="btn">&#128269; View My Work</a>
-          <a href="assets/files/Lungani_Zungu_CV.pdf" class="btn btn-secondary" download="Lungani_Zungu_CV.pdf">&#11015; Download CV</a>
-          <a href="contact.html" class="btn btn-secondary">Let's Talk &rarr;</a>
-        </div>
-      </section>
+        <p id="lens-status" class="sr-only" role="status" aria-live="polite"></p>
+      </div>
+    </section>
 
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-number">9</div>
-          <div class="stat-label">Production Systems</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">3+</div>
-          <div class="stat-label">Years Experience</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">75%</div>
-          <div class="stat-label">Planning Time Saved</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">95%+</div>
-          <div class="stat-label">User Adoption</div>
+    <!-- 3. ABOUT -->
+    <section id="about" class="section" data-nav="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="split">
+          <div class="about-copy">
+            <p class="eyebrow">About</p>
+            <h2 id="about-title">Software and data, grounded in the business problem</h2>
+            <p class="about-copy__first">I&rsquo;m a Software Engineer and data professional who enjoys solving real business problems using software, analytics and cloud technology.</p>
+            <p>At BMW Group South Africa, I work across enterprise application development, manufacturing analytics, business intelligence and cloud solutions. My work spans requirements gathering, software development, data preparation, testing, deployment, validation and production support.</p>
+            <p>Before BMW, I worked as a Data Scientist Graduate at MTN South Africa, where I analysed financial, customer and operational performance using SQL, Python, SAS and Power BI.</p>
+            <p>I&rsquo;m currently completing a Postgraduate Diploma in Data Science at the University of KwaZulu-Natal, strengthening my knowledge of statistics, machine learning and predictive modelling.</p>
+            <p>The principle that guides my work is simple: understand the business problem first, then choose the technology that solves it.</p>
+          </div>
+          <div>
+            <div class="callout">
+              <p class="callout__title">What makes my profile different</p>
+              <p class="callout__statement">I work across the full lifecycle: understanding the operational problem, preparing the data, building the solution, validating it with users and supporting it after deployment.</p>
+            </div>
+            <ol class="lifecycle" aria-label="The four parts of the lifecycle">
+              <li>
+                <h3>Business</h3>
+                <p>Understand the process</p>
+              </li>
+              <li>
+                <h3>Data</h3>
+                <p>Prepare and validate the information</p>
+              </li>
+              <li>
+                <h3>Technology</h3>
+                <p>Build the application or analytical solution</p>
+              </li>
+              <li>
+                <h3>Operations</h3>
+                <p>Deploy, support and improve</p>
+              </li>
+            </ol>
+            <dl class="facts">
+              <div>
+                <dt>Based in</dt>
+                <dd>Pretoria, South Africa</dd>
+              </div>
+              <div>
+                <dt>Currently</dt>
+                <dd>Software Engineer, BMW Group South Africa</dd>
+              </div>
+              <div>
+                <dt>Studying</dt>
+                <dd>PGDip Data Science, University of KwaZulu-Natal</dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- What I Do -->
-      <div class="section-header" style="margin-top: 5rem;">
-        <span class="section-tag">What I Do</span>
-        <h2 class="section-title">How I Create Value</h2>
-      </div>
-
-      <div class="stats-grid" style="margin-top: 2rem;">
-        <div class="stat-card" style="text-align:left; padding:2rem;">
-          <div style="font-size:2rem; margin-bottom:1rem;">&#9729;</div>
-          <h3 style="color:#fff; margin-bottom:0.8rem;">Cloud Engineering</h3>
-          <p style="color:var(--text-secondary); font-size:0.95rem; line-height:1.8;">
-            I design and deploy fully serverless AWS architectures - Lambda, API Gateway,
-            DynamoDB, S3, CloudFront, Cognito - that scale automatically and cost nothing at idle.
-          </p>
+    <!-- 4. CAREER JOURNEY + 5. PROFESSIONAL EXPERIENCE -->
+    <section id="experience" class="section" data-nav="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Career journey</p>
+          <h2 id="experience-title">One career built across software, data and business.</h2>
         </div>
-        <div class="stat-card" style="text-align:left; padding:2rem;">
-          <div style="font-size:2rem; margin-bottom:1rem;">&#128187;</div>
-          <h3 style="color:#fff; margin-bottom:0.8rem;">Full-Stack Development</h3>
-          <p style="color:var(--text-secondary); font-size:0.95rem; line-height:1.8;">
-            From React frontends to Node.js and Python backends, I build complete systems
-            end-to-end - including auth, file uploads, notifications, and scheduled jobs.
-          </p>
-        </div>
-        <div class="stat-card" style="text-align:left; padding:2rem;">
-          <div style="font-size:2rem; margin-bottom:1rem;">&#128202;</div>
-          <h3 style="color:#fff; margin-bottom:0.8rem;">Data & Analytics</h3>
-          <p style="color:var(--text-secondary); font-size:0.95rem; line-height:1.8;">
-            Power BI, Qlik Sense, AWS Athena &amp; QuickSight - I turn raw operational
-            data into dashboards that leadership uses to make daily decisions.
-          </p>
+
+        <ol class="journey">
+          <li class="journey__step">
+            <p class="journey__date">2020&ndash;2022</p>
+            <h3 class="journey__title">BSc Computer Science &amp; Statistics</h3>
+            <p class="journey__org">University of KwaZulu-Natal</p>
+          </li>
+          <li class="journey__step">
+            <p class="journey__date">2023&ndash;2025</p>
+            <h3 class="journey__title">Data Scientist Graduate</h3>
+            <p class="journey__org">MTN South Africa</p>
+          </li>
+          <li class="journey__step">
+            <p class="journey__date">2025&ndash;2026</p>
+            <h3 class="journey__title">Higher Certificate in Management Practice</h3>
+            <p class="journey__org">Henley Business School Africa</p>
+          </li>
+          <li class="journey__step journey__step--now">
+            <p class="journey__date">2025&ndash;Present</p>
+            <h3 class="journey__title">Software Engineer</h3>
+            <p class="journey__org">BMW Group South Africa</p>
+          </li>
+          <li class="journey__step">
+            <p class="journey__date">2026&ndash;2027</p>
+            <h3 class="journey__title">Postgraduate Diploma in Data Science</h3>
+            <p class="journey__org">University of KwaZulu-Natal</p>
+            <p class="journey__status">In progress</p>
+          </li>
+        </ol>
+        <p class="journey__summary">MTN built a professional data and analytics foundation. BMW added software, cloud, business intelligence and manufacturing digitalisation. The postgraduate diploma is deepening statistical and machine-learning capability.</p>
+
+        <h3 class="subhead">Professional experience</h3>
+
+        <article class="card role" data-lens-tags="software cloud bi data">
+          <div class="role__head">
+            <div>
+              <h4 class="role__title">Software Engineer</h4>
+              <p class="role__company">BMW Group South Africa &middot; Plant Rosslyn</p>
+            </div>
+            <p class="role__dates">March 2025 &ndash; Present</p>
+          </div>
+          <p class="role__summary">Software engineering in a manufacturing environment, spanning business intelligence, cloud and data engineering, manufacturing digitalisation and application support: from the operational problem through to production support.</p>
+          <ul class="list-check list-cols">
+            <li>Software engineering: enterprise application development and enhancement with React, TypeScript, Node.js, Python and REST APIs</li>
+            <li>Business intelligence: Power BI reporting, data preparation and validation for production, planning and quality teams</li>
+            <li>Cloud and data engineering: AWS applications and analytics, Python ETL, support for the Qlik Sense to AWS analytics migration</li>
+            <li>Cloud operations and security remediation within application support</li>
+            <li>Manufacturing digitalisation: workforce planning, workshop job cards, traceability and operational analysis</li>
+            <li>Testing, deployment, production support, troubleshooting and user validation</li>
+            <li>Stakeholder engagement across Production, Process Planning and Support, Quality, Launch, Engineering and Management</li>
+          </ul>
+        </article>
+
+        <article class="card role" data-lens-tags="data ds bi">
+          <div class="role__head">
+            <div>
+              <h4 class="role__title">Data Scientist Graduate</h4>
+              <p class="role__company">MTN South Africa</p>
+            </div>
+            <p class="role__dates">April 2023 &ndash; March 2025</p>
+          </div>
+          <p class="role__summary">Professional financial, customer and operational analytics for Finance, Marketing and Operations stakeholders, including MTN MoMo use-case development supporting digital and financial inclusion.</p>
+          <ul class="list-check list-cols">
+            <li>Financial, customer and operational analysis</li>
+            <li>Revenue, cost-efficiency and operational-performance reporting</li>
+            <li>SQL, Python, SAS, R and Power BI</li>
+            <li>Data cleansing, transformation and exploratory analysis</li>
+            <li>Requirements gathering with Finance, Marketing and Operations</li>
+            <li>Ad-hoc analysis, competitor analysis and business-planning support</li>
+          </ul>
+        </article>
+
+        <div class="recognition" data-lens-tags="data bi cloud">
+          <span class="pill pill--award">First Place</span>
+          <p><strong>AWS Data &amp; Analytics Hackathon.</strong> Delivered an end-to-end data preparation, SQL analysis and dashboard-reporting solution.</p>
         </div>
       </div>
+    </section>
 
-      <!-- Testimonials -->
-      <div class="section-header" style="margin-top: 5rem;">
-        <span class="section-tag">What People Say</span>
-        <h2 class="section-title">Testimonials</h2>
+    <!-- 6. FEATURED PROJECTS -->
+    <section id="projects" class="section" data-nav="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Featured projects</p>
+          <h2 id="projects-title">Projects</h2>
+          <p class="lead">Three projects that show how software, data and business problem-solving fit together. Descriptions are sanitised: no internal system names, screenshots or company data.</p>
+        </div>
+
+        <div id="featured-projects" class="project-list"></div>
+        <noscript>
+          <ul class="list-check">
+            <li>Work Organisation Toolset &mdash; <a href="case-studies.html#work-organisation-toolset">case study</a></li>
+            <li>Betting Analytics &amp; BI Case Study &mdash; <a href="case-studies.html#betting-analytics-bi">case study</a></li>
+            <li>DS&amp;R Scrap Analytics &mdash; <a href="case-studies.html#ds-r-scrap-analytics">case study</a></li>
+          </ul>
+        </noscript>
+
+        <h3 class="subhead subhead--gap">Additional work</h3>
+        <div id="more-projects" class="project-list project-list--compact"></div>
+
+        <p class="section-cta">
+          <a class="btn btn--secondary" href="projects.html">View all projects</a>
+          <a class="btn btn--text" href="case-studies.html">Read the case studies</a>
+        </p>
       </div>
+    </section>
 
-      <!-- Cards injected by assets/js/modules/testimonials-renderer.js -->
-      <div class="stats-grid" id="testimonials-grid" style="margin-top: 2rem;" aria-label="Testimonials"></div>
-      <p style="text-align:center;color:var(--text-secondary);font-size:0.85rem;margin-top:1rem;font-style:italic;">
-        * Names anonymised. Testimonials reflect real feedback from performance reviews and project handovers.
-      </p>
+    <!-- 6b. SOLUTION EXPLORER -->
+    <section id="solutions" class="section" data-nav="projects" aria-labelledby="solutions-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Solution Explorer</p>
+          <h2 id="solutions-title">What problem are you trying to solve?</h2>
+          <p class="lead">Choose a problem to see how I approach it and where I have done it, including what happens after a solution goes live.</p>
+        </div>
+        <div id="solution-explorer" class="explorer"></div>
+        <noscript>
+          <ul class="list-check">
+            <li>Digitalise a manual process</li>
+            <li>Prioritise operational problems</li>
+            <li>Trust the numbers</li>
+            <li>Move reporting to the cloud</li>
+            <li>Improve traceability</li>
+            <li>Support a live system</li>
+          </ul>
+        </noscript>
+      </div>
+    </section>
 
-    </div>
+    <!-- 7. CAPABILITIES -->
+    <section id="capabilities" class="section" data-nav="skills" aria-labelledby="capabilities-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Capabilities</p>
+          <h2 id="capabilities-title">Where I work</h2>
+        </div>
+
+        <div class="grid grid--4">
+          <article class="card capability" data-lens-tags="software">
+            <h3>Software Engineering</h3>
+            <p class="capability__lead">Enterprise applications using React, TypeScript, Node.js, Python and REST APIs.</p>
+            <h4>Focus</h4>
+            <ul class="tags">
+              <li class="tag">Application development and enhancement</li>
+              <li class="tag">System integration</li>
+              <li class="tag">Testing</li>
+              <li class="tag">Deployment support</li>
+              <li class="tag">Production support</li>
+            </ul>
+            <div class="capability__related">
+              <h4>Related work</h4>
+              <ul>
+                <li><a href="#project-work-organisation-toolset">Work Organisation Toolset</a></li>
+                <li><a href="#project-incident-management-tool">Incident Management Tool</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card capability" data-lens-tags="data bi">
+            <h3>Data &amp; Business Intelligence</h3>
+            <p class="capability__lead">Turning operational, financial and customer data into information people can act on.</p>
+            <p class="capability__note">Manufacturing reporting: scrap analysis, headcount planning, line balancing, workforce allocation, production targets and operational KPIs.</p>
+            <h4>Focus</h4>
+            <ul class="tags">
+              <li class="tag">SQL and Python analysis</li>
+              <li class="tag">Power BI</li>
+              <li class="tag">QuickSight</li>
+              <li class="tag">Qlik Sense</li>
+              <li class="tag">KPI validation</li>
+              <li class="tag">Data quality</li>
+            </ul>
+            <div class="capability__related">
+              <h4>Related work</h4>
+              <ul>
+                <li><a href="#project-ds-r-scrap-analytics">DS&amp;R Scrap Analytics</a></li>
+                <li><a href="#project-betting-analytics-bi">Betting Analytics &amp; BI Case Study</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card capability" data-lens-tags="cloud">
+            <h3>Cloud &amp; Data Engineering</h3>
+            <p class="capability__lead">Building and supporting AWS-based application and analytical workflows.</p>
+            <p class="capability__note">Includes application-level cloud operations and security remediation.</p>
+            <h4>Focus</h4>
+            <ul class="tags">
+              <li class="tag">Lambda</li>
+              <li class="tag">API Gateway</li>
+              <li class="tag">S3</li>
+              <li class="tag">DynamoDB</li>
+              <li class="tag">Glue</li>
+              <li class="tag">Athena</li>
+              <li class="tag">ECS/Fargate</li>
+              <li class="tag">Python ETL</li>
+            </ul>
+            <div class="capability__related">
+              <h4>Related work</h4>
+              <ul>
+                <li><a href="#project-aws-analytics-solutions">AWS Analytics Solutions</a></li>
+                <li><a href="#project-qlik-to-quicksight-migration">Qlik Sense → QuickSight Migration</a></li>
+                <li><a href="projects.html#project-cloud-operations-security-remediation">Cloud Operations and Security Remediation</a></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card capability" data-lens-tags="ds">
+            <h3>Data Science</h3>
+            <p class="capability__lead">A Computer Science + Statistics foundation strengthened through professional analytics experience and postgraduate study.</p>
+            <h4>Focus</h4>
+            <ul class="tags">
+              <li class="tag">Statistical modelling</li>
+              <li class="tag">Classification</li>
+              <li class="tag">Machine learning</li>
+              <li class="tag">Predictive modelling</li>
+              <li class="tag">Model evaluation</li>
+            </ul>
+            <div class="capability__related">
+              <h4>Related work</h4>
+              <ul>
+                <li><a href="#project-loan-eligibility-classification">Loan Eligibility Classification</a></li>
+                <li><a href="projects.html#project-payment-holiday-logistic-regression">Payment Holiday Logistic Regression</a></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SKILLS -->
+    <section id="skills" class="section" data-nav="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Skills</p>
+          <h2 id="skills-title">What I work with</h2>
+        </div>
+
+        <div class="grid grid--3">
+          <div class="skill-group" data-lens-tags="software">
+            <h3>Software Engineering</h3>
+            <ul class="chips">
+              <li class="chip chip--mono" data-lens-tags="software">React</li>
+              <li class="chip chip--mono" data-lens-tags="software">TypeScript</li>
+              <li class="chip chip--mono" data-lens-tags="software">JavaScript</li>
+              <li class="chip chip--mono" data-lens-tags="software">Node.js</li>
+              <li class="chip chip--mono" data-lens-tags="software data ds">Python</li>
+              <li class="chip chip--mono" data-lens-tags="software cloud">REST APIs</li>
+              <li class="chip chip--mono" data-lens-tags="software data">Git/GitHub</li>
+            </ul>
+          </div>
+
+          <div class="skill-group" data-lens-tags="data ds">
+            <h3>Data &amp; Analytics</h3>
+            <ul class="chips">
+              <li class="chip chip--mono" data-lens-tags="software data ds">Python</li>
+              <li class="chip chip--mono" data-lens-tags="data bi ds">SQL</li>
+              <li class="chip chip--mono" data-lens-tags="data ds">SAS</li>
+              <li class="chip chip--mono" data-lens-tags="data ds">R</li>
+              <li class="chip chip--mono" data-lens-tags="data bi">Excel</li>
+              <li class="chip chip--mono" data-lens-tags="data bi">Oracle</li>
+              <li class="chip chip--mono" data-lens-tags="data">DuckDB</li>
+              <li class="chip" data-lens-tags="data bi">Data Validation</li>
+              <li class="chip" data-lens-tags="data ds">Statistical Analysis</li>
+            </ul>
+          </div>
+
+          <div class="skill-group" data-lens-tags="bi">
+            <h3>Business Intelligence</h3>
+            <ul class="chips">
+              <li class="chip chip--mono" data-lens-tags="bi data">Power BI</li>
+              <li class="chip chip--mono" data-lens-tags="bi cloud">Amazon QuickSight</li>
+              <li class="chip chip--mono" data-lens-tags="bi">Qlik Sense</li>
+              <li class="chip" data-lens-tags="bi">KPI Reporting</li>
+              <li class="chip" data-lens-tags="bi">Reconciliation</li>
+              <li class="chip" data-lens-tags="bi data">Data Modelling</li>
+              <li class="chip" data-lens-tags="bi data">Data Storytelling</li>
+            </ul>
+          </div>
+
+          <div class="skill-group" data-lens-tags="cloud">
+            <h3>Cloud &amp; Data Engineering</h3>
+            <ul class="chips">
+              <li class="chip chip--mono" data-lens-tags="cloud software">AWS Lambda</li>
+              <li class="chip chip--mono" data-lens-tags="cloud software">API Gateway</li>
+              <li class="chip chip--mono" data-lens-tags="cloud">DynamoDB</li>
+              <li class="chip chip--mono" data-lens-tags="cloud">S3</li>
+              <li class="chip chip--mono" data-lens-tags="cloud data">Glue</li>
+              <li class="chip chip--mono" data-lens-tags="cloud data">Athena</li>
+              <li class="chip chip--mono" data-lens-tags="cloud software">Cognito</li>
+              <li class="chip chip--mono" data-lens-tags="cloud">ECS/Fargate</li>
+              <li class="chip chip--mono" data-lens-tags="cloud data">Python ETL</li>
+            </ul>
+          </div>
+
+          <div class="skill-group skill-group--wide">
+            <h3>Professional Delivery</h3>
+            <ul class="chips">
+              <li class="chip">Requirements Gathering</li>
+              <li class="chip">Stakeholder Engagement</li>
+              <li class="chip">Cross-functional Collaboration</li>
+              <li class="chip">Data Validation</li>
+              <li class="chip">User validation and post-deployment support</li>
+              <li class="chip">Problem Solving</li>
+              <li class="chip">Production Support</li>
+              <li class="chip">Testing</li>
+              <li class="chip">Documentation</li>
+              <li class="chip">Gemba</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. EDUCATION -->
+    <section id="education" class="section" data-nav="education" aria-labelledby="education-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Education</p>
+          <h2 id="education-title">Education and study</h2>
+        </div>
+        <div class="grid grid--4">
+          <article class="card edu">
+            <p class="edu__status"><span class="pill pill--progress">In progress</span></p>
+            <h3 class="edu__title">Postgraduate Diploma in Data Science</h3>
+            <p class="edu__school">University of KwaZulu-Natal</p>
+            <p class="edu__dates">2026&ndash;2027</p>
+            <p class="edu__note">Statistics, machine learning and predictive modelling.</p>
+          </article>
+          <article class="card edu">
+            <p class="edu__status"><span class="pill">Completed</span></p>
+            <h3 class="edu__title">Higher Certificate in Management Practice</h3>
+            <p class="edu__school">Henley Business School Africa</p>
+            <p class="edu__dates">2025&ndash;2026</p>
+          </article>
+          <article class="card edu">
+            <h3 class="edu__title">BSc Computer Science &amp; Statistics</h3>
+            <p class="edu__school">University of KwaZulu-Natal</p>
+            <p class="edu__dates">2020&ndash;2022</p>
+            <p class="edu__note">Average: 78%</p>
+          </article>
+          <article class="card edu">
+            <p class="edu__status"><span class="pill pill--progress">In progress</span></p>
+            <h3 class="edu__title">AWS certifications</h3>
+            <p class="edu__school">Amazon Web Services</p>
+            <ul class="edu__list">
+              <li>AWS Certified Cloud Practitioner (in progress)</li>
+              <li>AWS Certified Solutions Architect &ndash; Associate (in progress)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. HOW I WORK -->
+    <section id="how-i-work" class="section" data-nav="contact" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How I work</p>
+          <h2 id="how-title">Understand first, then build and support</h2>
+        </div>
+        <p class="statement">Technology creates the most value when it solves a real business problem &mdash; and continues working after deployment.</p>
+        <p class="cycle">Build &rarr; Deploy &rarr; Validate &rarr; Support &rarr; Improve</p>
+        <div class="grid grid--3">
+          <div class="step">
+            <p class="step__number">01</p>
+            <h3>Understand</h3>
+            <p>Understand the business problem.</p>
+          </div>
+          <div class="step">
+            <p class="step__number">02</p>
+            <h3>Observe</h3>
+            <p>Go to where work happens and understand the real process.</p>
+          </div>
+          <div class="step">
+            <p class="step__number">03</p>
+            <h3>Design</h3>
+            <p>Choose a software, data, BI or cloud approach appropriate to the problem.</p>
+          </div>
+          <div class="step">
+            <p class="step__number">04</p>
+            <h3>Build</h3>
+            <p>Develop the solution and prepare the data.</p>
+          </div>
+          <div class="step">
+            <p class="step__number">05</p>
+            <h3>Validate</h3>
+            <p>Test the software, verify the data and confirm the solution with users.</p>
+          </div>
+          <div class="step">
+            <p class="step__number">06</p>
+            <h3>Support &amp; improve</h3>
+            <p>Support production use, investigate problems, document lessons and continuously improve the solution.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. CONTACT -->
+    <section id="contact" class="section" data-nav="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact__grid">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2 id="contact-title">Let&rsquo;s talk about software, data or analytics.</h2>
+            <p class="lead">I&rsquo;m open to conversations about Software Engineering, Data &amp; Analytics, Business Intelligence and Cloud opportunities. If my experience could support your team or a project you are working on, feel free to get in touch.</p>
+
+            <dl class="contact__details">
+              <div>
+                <dt>Email</dt>
+                <dd><a href="mailto:lunganizungu2018@gmail.com">lunganizungu2018@gmail.com</a></dd>
+              </div>
+              <div>
+                <dt>Phone</dt>
+                <dd><a href="tel:+27728454762">072 845 4762</a></dd>
+              </div>
+              <div>
+                <dt>LinkedIn</dt>
+                <dd><a href="https://www.linkedin.com/in/lungani-zungu/" target="_blank" rel="noopener noreferrer">linkedin.com/in/lungani-zungu</a></dd>
+              </div>
+              <div>
+                <dt>GitHub</dt>
+                <dd><a href="https://github.com/2190lunga" target="_blank" rel="noopener noreferrer">github.com/2190lunga</a></dd>
+              </div>
+              <div>
+                <dt>Location</dt>
+                <dd>Pretoria, South Africa</dd>
+              </div>
+            </dl>
+            <p><a class="btn btn--secondary" data-cv-link href="assets/files/Lungani_Zungu_CV.pdf" download>Download CV</a></p>
+          </div>
+
+          <div>
+            <form id="contactForm" class="form">
+              <div class="form__group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" autocomplete="name" maxlength="100" required />
+              </div>
+              <div class="form__group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required />
+              </div>
+              <div class="form__group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" maxlength="150" required />
+              </div>
+              <div class="form__group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" minlength="10" maxlength="5000" required></textarea>
+              </div>
+
+              <!-- Honeypot anti-spam field: hidden from people and assistive technology -->
+              <div class="hp-field" aria-hidden="true">
+                <input type="text" id="website" name="hp_website" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <p class="form__note">Your details are used only to reply to your message. See the <a href="privacy.html">privacy notice</a>.</p>
+              <button type="submit" class="btn" id="submitBtn" style="width: 100%;">Send Message</button>
+              <p id="formStatus" class="form__status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <footer>
-    <div class="container">
-      <div class="footer-content">
-        <p>&copy; 2026 Lungani Zungu. All rights reserved.</p>
-        <div class="social-links">
-          <a href="mailto:lunganizungu2018@gmail.com" class="social-btn" title="Email">&#128231;</a>
-          <a href="https://www.linkedin.com/in/lungani-zungu/" target="_blank" class="social-btn" title="LinkedIn">&#128188;</a>
-          <a href="https://github.com/2190lunga" target="_blank" class="social-btn" title="GitHub">&#128025;</a>
-        </div>
-      </div>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>&copy; 2026 Lungani Zungu &middot; Software Engineer &amp; Data Professional</p>
+      <ul class="site-footer__links">
+        <li><a href="projects.html">All projects</a></li>
+        <li><a href="case-studies.html">Case studies</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="https://www.linkedin.com/in/lungani-zungu/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/2190lunga" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
     </div>
   </footer>
 
